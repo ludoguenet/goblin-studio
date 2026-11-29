@@ -358,14 +358,6 @@ body {
     }
 
     /* Socials */
-    .hero-link {
-        transition: color 150ms var(--ease-out);
-    }
-
-    .hero-link:hover {
-        color: var(--color-ink);
-    }
-
     .social-tile {
         display: flex;
         flex-direction: column;
@@ -408,10 +400,108 @@ body {
         border-color: var(--color-ink);
     }
 
-    /* Avatar */
-    .avatar-img {
-        -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-        mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    /* Hero avatar: green arch, head breaking out over the top */
+    .hero-arch {
+        position: relative;
+        width: 420px;
+        height: 600px;
+        margin-left: auto;
+    }
+
+    .hero-arch-fill,
+    .hero-arch-outline {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 460px;
+        border-radius: 210px 210px 0 0;
+    }
+
+    .hero-arch-fill {
+        background: var(--color-goblin);
+    }
+
+    .hero-arch-outline {
+        border: 1px solid var(--color-line);
+        border-bottom: 0;
+        transform: translate(16px, -16px);
+    }
+
+    .hero-arch-img {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 340px;
+        height: auto;
+        max-width: none;
+        transform: translateX(-50%);
+    }
+
+    html.js .hero-arch-img {
+        animation: arch-rise 400ms var(--ease-out) both;
+    }
+
+    @keyframes arch-rise {
+        from { opacity: 0; transform: translate(-50%, 12px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .hero-arch-tag {
+        position: absolute;
+        left: -16px;
+        top: 55%;
+        z-index: 1;
+        padding: 8px 12px;
+        background: var(--color-ink);
+        color: var(--color-paper);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 16px;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 1023px) {
+        .hero-arch {
+            width: 340px;
+            height: 500px;
+            margin-inline: auto;
+        }
+
+        .hero-arch-fill,
+        .hero-arch-outline {
+            height: 380px;
+            border-radius: 170px 170px 0 0;
+        }
+
+        .hero-arch-img {
+            width: 280px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-arch {
+            width: min(300px, 100%);
+            height: 440px;
+        }
+
+        .hero-arch-fill,
+        .hero-arch-outline {
+            height: 336px;
+            border-radius: 150px 150px 0 0;
+        }
+
+        .hero-arch-outline {
+            transform: translate(8px, -8px);
+        }
+
+        .hero-arch-img {
+            width: 240px;
+        }
+
+        .hero-arch-tag {
+            left: -8px;
+        }
     }
 
     /* Scroll-triggered reveal */

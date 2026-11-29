@@ -163,7 +163,7 @@
         <!-- ============================================================ -->
         <!-- HERO                                                          -->
         <!-- ============================================================ -->
-        <section class="container-site pt-16 md:pt-24 pb-16 md:pb-20">
+        <section class="container-site pt-16 md:pt-24">
 
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-12 font-mono text-xs">
                 <span class="w-2 h-2 rounded-full bg-goblin-deep" aria-hidden="true"></span>
@@ -172,8 +172,8 @@
                 <span class="text-grayish">Studio indépendant en Normandie</span>
             </div>
 
-            <div class="grid lg:grid-cols-[1fr_360px] gap-12 items-center">
-                <div>
+            <div class="grid lg:grid-cols-[1fr_420px] gap-x-12 items-end">
+                <div class="pb-12 lg:pb-24">
                     <h1 class="hero-title uppercase">
                         <span class="sr-only">Goblin Studio, développeur web sur mesure en Normandie (PHP / Laravel) : </span>
                         Du code<span class="text-grayish">.</span><br>
@@ -196,21 +196,12 @@
                 </div>
 
                 <!-- Avatar -->
-                <div class="relative flex justify-center items-center min-h-[360px] lg:min-h-[440px]">
-                    <div class="absolute w-[300px] h-[300px] rounded-full border border-line" aria-hidden="true"></div>
-                    <div class="absolute w-[236px] h-[236px] rounded-full bg-goblin" aria-hidden="true"></div>
-
-                    <figure class="relative z-10 w-[232px] text-center">
-                        <img src="/images/avatar.webp" alt="Avatar de Ludo, le développeur derrière Goblin Studio" width="700" height="1177" fetchpriority="high" class="avatar-img w-full h-auto max-h-[332px] object-contain object-top">
-                        <figcaption class="font-mono text-xs bg-ink text-paper px-3 py-2 inline-block -mt-6 relative">Salut, moi c'est Ludo</figcaption>
-                    </figure>
+                <div class="hero-arch">
+                    <div class="hero-arch-outline" aria-hidden="true"></div>
+                    <div class="hero-arch-fill" aria-hidden="true"></div>
+                    <img class="hero-arch-img" src="/images/avatar.webp" alt="Avatar de Ludo, le développeur derrière Goblin Studio" width="700" height="1177" fetchpriority="high">
+                    <span class="hero-arch-tag">Salut, moi c'est Ludo</span>
                 </div>
-            </div>
-
-            <div class="border-t border-line mt-16 pt-6 flex flex-col sm:flex-row justify-between gap-2 sm:gap-5 font-mono text-xs text-grayish">
-                <a href="#service-1" class="hero-link">01 — Développement sur mesure</a>
-                <a href="#service-4" class="hero-link">02 — Applications métier</a>
-                <a href="#service-2" class="hero-link">03 — Backend &amp; API</a>
             </div>
         </section>
 
