@@ -250,40 +250,105 @@ body {
         color: var(--color-paper);
     }
 
-    /* Services */
+    /* Services: editorial rows */
     .service-row {
         display: grid;
-        grid-template-columns: 24px 1fr;
-        gap: 24px;
-        padding: 32px 0;
+        grid-template-columns: 64px 1fr 1fr;
+        gap: 32px;
+        padding: 40px 0;
+        border-top: 1px solid var(--color-line);
     }
 
-    /* About facts */
-    .fact-row {
+    .service-row:last-child {
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    @media (max-width: 768px) {
+        .service-row {
+            grid-template-columns: 40px 1fr;
+            gap: 16px;
+            padding: 32px 0;
+        }
+
+        .service-body {
+            grid-column: 2;
+        }
+    }
+
+    /* About: the quote and the facts */
+    .about-quote {
+        font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        font-weight: 500;
+        max-width: 1160px;
+    }
+
+    .fact-grid {
         display: grid;
-        grid-template-columns: 160px 1fr;
-        gap: 24px;
-        padding: 20px 0;
-        border-bottom: 1px solid rgb(245 245 240 / 0.1);
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
     }
 
-    .fact-row dt {
+    .fact-cell {
+        border-top: 1px solid rgb(245 245 240 / 0.1);
+        padding-top: 20px;
+    }
+
+    .fact-cell dt {
         font-family: var(--font-mono);
         font-size: 12px;
-        line-height: 24px;
+        line-height: 16px;
         color: rgb(245 245 240 / 0.5);
     }
 
-    .fact-row dd {
+    .fact-cell dd {
+        margin-top: 8px;
         font-size: 18px;
-        line-height: 24px;
+        line-height: 28px;
     }
 
     @media (max-width: 640px) {
-        .fact-row {
+        .fact-grid {
             grid-template-columns: 1fr;
-            gap: 4px;
+            gap: 24px;
         }
+    }
+
+    /* Contact: the email is the call to action */
+    .contact-email {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25em;
+        max-width: 100%;
+        font-size: clamp(1.75rem, 4vw, 3.5rem);
+        line-height: 1.1;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--color-ink);
+        overflow-wrap: anywhere;
+        transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+
+    .contact-email:hover {
+        border-color: var(--color-paper);
+    }
+
+    /* Footer sign-off */
+    .footer-wordmark {
+        margin-top: 48px;
+        margin-bottom: -0.1em;
+        font-size: clamp(3rem, calc((100vw - 48px) / 6.3), 196px);
+        line-height: 0.9;
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        white-space: nowrap;
+        user-select: none;
+    }
+
+    .footer-wordmark span {
+        color: rgb(245 245 240 / 0.25);
     }
 
     /* Method: one line, four stops */
