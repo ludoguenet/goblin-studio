@@ -62,7 +62,7 @@ Everything around the avatar stays quiet; it carries no caption. Colour and craf
 
 ```
 Header        paper (95% + blur, sticky)
-Hero          paper  → fills the first screen, ends on a hairline
+Hero          paper  → fills the first screen
 01 Approche   paper
 02 Projets    mist
 03 Expertises paper
@@ -123,7 +123,7 @@ Loaded from Google Fonts with `display=swap`. Don't load 700 or heavier.
 
 - **4px grid.** Every margin, padding, gap and fixed height is a multiple of 4. A 2px step is only for nudges inside small controls.
 - **Container:** `.container-site` = `min(1240px, 100% − 48px)`, or `100% − 32px` under 768px.
-- **Header:** 80px, sticky, `paper/95` + backdrop blur, bottom hairline.
+- **Header:** 76px, sticky, transparent at the top, `paper/88` + blur + soft shadow once scrolled. No border.
 - **Section padding:** `py-28 md:py-36` (112 / 144px). Mist and green sections use `py-24 md:py-32`. The tech strip uses `py-6`.
 - **Inside a section:**
   - eyebrow → title: 24px (`mt-6`)
@@ -158,22 +158,25 @@ Never repeat the same layout in two consecutive sections.
 
 ## 6. Components
 
-### Header and navigation
-- Logo: `GOBLIN` in ink + `STUDIO` in grayish, Space Grotesk 600, 18px, tracking tight.
-- Nav links: 14px/500, 32px gap. Hover draws a 1px ink underline 4px below, using `scaleX` 0 → 1 over 180ms.
-- One CTA: `.btn .btn-dark .btn-sm` « Parlons de ton projet ↗ ».
-- Under 768px: a burger toggles `#mobile-menu` (Esc closes it, links close it).
+### Header and navigation — `.site-header`
+- Sticky, 76px tall (8px top + 60px bar + 8px bottom). **No border.** Transparent at the top of the page. After 24px of scroll it turns `paper/88` with a 14px blur and a soft shadow (`.is-scrolled`).
+- Logo: `GOBLIN` in ink + `STUDIO` in grayish, 18px/600, tracking −0.02em. Text only, no mark.
+- **Segmented links (`.nav-links`):** the four links sit in a mist band with 4px padding. Each link is 36px tall, 16px padding, grayish → ink on hover or when current.
+  - A white chip (`.nav-indicator`, soft shadow) slides behind the hovered link (380ms) and rests on the current section, tracked with an IntersectionObserver on the section ids. It's hidden near the top of the page.
+- Right: `.btn.btn-dark.btn-sm` « Parlons de ton projet ».
+- Under 768px: a 48px ink square burger (two lines that cross into an ×) opens `.mobile-menu`, a paper panel below the bar with big numbered links (01–04) and the dark button. Esc and link clicks close it.
 
-### Buttons — `.btn`
-| Variant | Default | Hover |
+### Buttons — `.btn` (fill sweep)
+- Solid block, 52px tall (42px for `.btn-sm`), 28px side padding, 1px border, 14px/500.
+- Markup: `<span class="btn-label">…</span><span class="btn-icon"><svg/></span>`.
+- **Hover/focus:** a fill (`::before`) sweeps in from the left (`scaleX` 0 → 1, 450ms) and the text turns ink. The label shifts right by 12px while the arrow slides in from the left of the label (opacity 0 → 1). Press: scale 0.98.
+
+| Variant | Idle | Sweep fill |
 | --- | --- | --- |
-| `.btn-dark` | ink bg, paper text, ink border | goblin bg, ink text (paper bg inside `#contact`) |
-| `.btn-light` (on dark) | transparent, paper border | paper bg, ink text |
-| `.btn-sm` | padding 12/20 | — |
+| `.btn-dark` | ink bg, paper text | goblin (paper inside `#contact`) |
+| `.btn-light` (on dark) | transparent, paper/50 border, paper text | paper |
 
-- Base: padding 16/24, 14px/20px, weight 500, 12px gap to the icon, 1px border.
-- Press: `scale(0.98)`.
-- Transitions: background, colour, border 150ms; transform 120ms.
+- The submit button's label is changed through `setBtnLabel()` so the structure survives « Envoi en cours… ».
 - Max **one primary + one secondary** action per block.
 
 ### Eyebrow — `.eyebrow`
@@ -186,8 +189,9 @@ Two halves: the first in the text colour, the second muted. `Ce que je <span cla
 Goblin background, padding `0 .13em .05em`, `rotate(-1deg)`, `white-space: nowrap`. The `.accent-block-ink` variant (ink bg, goblin text) is for green sections. **Max two per page**: hero « Du concret. » and contact « Parlons-en ».
 
 ### Hero — `.hero`, `.hero-arch`, `.orbit`
-- **Fits the screen:** header (81px) + hero = exactly `100svh` on every screen. Desktop: the hero has `min-height: calc(100svh - 81px)`, and the visual box height `--ah` = `clamp(400px, 100svh − 81px − top padding − 64px, 600px)` (width 0.7 × `--ah`). The headline scales with `min(8vw, 12.5svh)`. Stacked (<1024px): the visual fills the `1fr` row left under the copy (min 200px, max 500px), and its parts use `cqh` units. The hero ends on a 1px line.
-- **Green disc:** a goblin circle, 72% of the box height, centred at (50%, 42%). The avatar (56.7% of the box height wide, bottom-anchored) breaks out over the top of the disc, and its waist sits on the hero's bottom line.
+- **Composition (≥1024px):** grid `minmax(0, 1fr) auto` with a 32px gap. The copy (eyebrow directly above the title) and the visual are both **vertically centred** in the hero. There is no bottom line. Title `clamp(3.25rem, min(6.6vw, 11svh), 7.25rem)`; the « / Studio indépendant en Normandie » half of the eyebrow shows from 1280px.
+- **Fits the screen:** header (76px) + hero = exactly `100svh` on every screen. Desktop: the hero has `min-height: calc(100svh - 76px)`, and the visual box height `--ah` = `clamp(380px, (100svh − 76px − 2 × padding) × 0.74, 620px)` (width 0.7 × `--ah`).  Stacked (<1024px): the visual fills the `1fr` row left under the copy (min 200px, max 500px), and its parts use `cqh` units. 
+- **Green disc:** a goblin circle, 72% of the box height, centred at (50%, 42%). The avatar (56.7% of the box height wide, bottom-anchored) breaks out over the top of the disc. Its bottom fades into the paper (mask from 78% to 99%), so the waist cut dissolves into the hero's bottom line instead of ending in a hard edge.
 - **Orbit rings:** an SVG with two dashed circles (r 49 / 38 in a 100 viewBox), sized at 180% of the box width (`aspect-ratio: 1`), sharing the disc's centre. Stroke ink/12, dash 3 5, non-scaling.
 - **Tech badges (`.orbit-badge`):** the 7 technologies (PHP, Laravel, Vue.js, Nuxt, Tailwind CSS, MySQL, API REST), each placed **on** a ring via `--x` / `--y` computed from ring radius and angle. Each is a 52px paper circle (40px when stacked) with a 1px ink/12 border, a soft shadow and a 24px Simple Icons logo.
   - Hover or focus: ink fill, goblin logo, and an ink label above « Laravel · Framework ».
