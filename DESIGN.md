@@ -273,7 +273,7 @@ The form reads like a message to Ludo:
 - Last, `GOBLIN` + `STUDIO` (paper/25), `aria-hidden`, sized to the container width, `margin-bottom: −0.1em`. The footer has `overflow: hidden`, so the bottom of the letters is cut by the page edge.
 
 ### Hero motion
-- **Headline reveal:** each line is wrapped in `.hl` (overflow hidden) > `.hl-in`, which rises from `translateY(105%)` over 700ms, staggered 90ms. Once, on load.
+- **Headline reveal:** each line is wrapped in `.hl` (overflow hidden) > `.hl-in`, which rises from `translateY(105%)` over 700ms, staggered 90ms. Once, on load. `.hl` carries `padding-top: .14em` (cancelled by a negative margin) so accents like the É of « IDÉES » are not clipped by the 0.88 line height.
 - **Highlighter sweep:** `.accent-swipe::before` (goblin) scales from 0 to 1 on X, left to right, 500ms after a 650ms delay.
 - **Cursor sway:** the avatar tilts toward the pointer by at most ±2°, pivoting on its waist (`rotate: var(--pr)`, origin at the bottom centre), so the cut stays planted on the strip. There is no translation, and the outline stays still. Eased with a lerp (8% per frame) that stops once settled. Only with `pointer: fine` and without reduced motion; it returns to 0 on pointer leave.
 
