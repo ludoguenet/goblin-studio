@@ -699,7 +699,8 @@ body {
     }
 
     @media (max-width: 640px) {
-        .hero-float { right: 0; bottom: 4%; }
+        .hero-visual { width: 84%; }
+        .hero-float { right: -6%; bottom: 4%; }
     }
 
     /* ------------------------------------------------------------ */
@@ -1038,7 +1039,7 @@ body {
     }
 
     @media (max-width: 768px) {
-        .sun-disc { width: 160px; height: 160px; right: -70px; top: 6%; }
+        .sun-disc { width: 150px; height: 150px; right: -75px; top: -75px; }
     }
 
     .app-stage {
