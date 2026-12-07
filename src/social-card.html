@@ -1,165 +1,228 @@
 <!DOCTYPE html>
 <!--
-    Social card source (1200x630). Re-render with:
+    Social card source (1200x630), in the December 2026 design. Re-render with:
     google-chrome --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 \
         --screenshot=images/social-card.png src/social-card.html
 -->
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --goblin: #9ef16e;
+            --goblin-deep: #4f9a2c;
+            --sun: #ffd84d;
+            --blush: #ffb8d9;
+            --ink: #171815;
+            --mist: #efefe9;
+            --grayish: #696a62;
+        }
 
         body {
             width: 1200px;
             height: 630px;
             overflow: hidden;
             position: relative;
-            background: #f5f5f0;
-            color: #171815;
+            background: #fff;
+            color: var(--ink);
             font-family: 'Space Grotesk', sans-serif;
         }
 
         .text {
             position: absolute;
             left: 80px;
-            top: 70px;
+            top: 64px;
         }
 
-        .eyebrow {
-            font-family: 'DM Mono', monospace;
-            font-size: 18px;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: #77786f;
-            display: flex;
+        .badge {
+            display: inline-flex;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
+            padding: 8px 16px 8px 12px;
+            border-radius: 999px;
+            background: var(--mist);
+            font-size: 17px;
+            font-weight: 500;
         }
 
-        .eyebrow::before {
-            content: '';
+        .badge i {
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background: #5fae3a;
+            background: var(--goblin-deep);
+            box-shadow: 0 0 0 4px rgb(79 154 44 / 0.2);
         }
 
         h1 {
-            margin-top: 44px;
-            font-size: 104px;
-            line-height: 0.86;
-            letter-spacing: -0.085em;
-            font-weight: 700;
-            text-transform: uppercase;
+            margin-top: 30px;
+            font-size: 80px;
+            line-height: 0.98;
+            letter-spacing: -0.055em;
+            font-weight: 600;
         }
 
-        h1 .dot { color: #77786f; }
-
-        h1 .accent {
-            display: inline-block;
-            background: #9ef16e;
-            padding: 0 0.13em 0.05em;
-            transform: rotate(-1deg);
+        h1 em {
+            display: block;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            font-size: 1.08em;
+            line-height: 0.9;
         }
 
         .brand {
             position: absolute;
             left: 80px;
-            bottom: 64px;
-            font-size: 30px;
-            font-weight: 700;
+            bottom: 60px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 28px;
+            font-weight: 600;
             letter-spacing: -0.02em;
         }
 
-        .brand span { color: #77786f; }
+        .brand b { font-weight: 600; }
+        .brand b span { color: var(--grayish); }
 
-        .stack {
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--goblin);
+            overflow: hidden;
+            display: grid;
+            place-items: end center;
+        }
+
+        .brand-mark img { width: 41px; transform: translateY(4px); }
+
+        .url {
             position: absolute;
-            left: 340px;
+            left: 380px;
             bottom: 72px;
             font-family: 'DM Mono', monospace;
             font-size: 16px;
-            letter-spacing: 0.15em;
-            color: #77786f;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--grayish);
         }
 
-        .ring {
+        /* Paper-cut collage, same shapes as the site's hero */
+        .visual {
             position: absolute;
-            right: 70px;
-            top: 95px;
-            width: 420px;
-            height: 420px;
-            border-radius: 50%;
-            border: 1px solid #deded6;
+            right: 96px;
+            bottom: 0;
+            width: 400px;
+            height: 512px;
         }
 
-        .disc {
+        .shapes {
             position: absolute;
-            right: 115px;
-            top: 140px;
-            width: 330px;
-            height: 330px;
-            border-radius: 50%;
-            background: #9ef16e;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
         }
 
-        .avatar {
+        .shapes path {
+            stroke-width: 3;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 6px 8px rgb(23 24 21 / 0.14));
+        }
+
+        .c-green { fill: var(--goblin); stroke: var(--goblin); }
+        .c-sun { fill: var(--sun); stroke: var(--sun); }
+        .c-blush { fill: var(--blush); stroke: var(--blush); }
+        .c-ink { fill: var(--ink); stroke: var(--ink); }
+
+        .frame {
             position: absolute;
-            right: 105px;
-            top: 40px;
-            width: 350px;
-            transform: rotate(-3deg);
-            -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
-            height: 590px;
-            object-fit: cover;
-            object-position: top;
+            inset: -12% 0 0;
+            overflow: hidden;
         }
 
-        .chip {
+        .mascot {
             position: absolute;
-            font-family: 'DM Mono', monospace;
-            font-size: 15px;
-            padding: 10px 14px;
-            border-radius: 2px;
+            left: 50%;
+            bottom: 0;
+            width: 76%;
+            transform: translateX(-50%);
         }
 
-        .chip-light {
-            right: 60px;
-            top: 120px;
+        .sticker {
+            position: absolute;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            box-shadow: 0 1px 0 rgb(23 24 21 / 0.06), 0 10px 20px -12px rgb(23 24 21 / 0.45);
+        }
+
+        .sticker-sun { background: var(--sun); right: 64px; top: 150px; transform: rotate(6deg); }
+
+        .float-card {
+            position: absolute;
+            right: 50px;
+            bottom: 56px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px 10px 10px;
+            border-radius: 16px;
             background: #fff;
-            border: 1px solid #deded6;
-            transform: rotate(6deg);
+            font-size: 16px;
+            line-height: 1.25;
+            box-shadow: 0 1px 2px rgb(23 24 21 / 0.08), 0 18px 32px -16px rgb(23 24 21 / 0.4);
         }
 
-        .chip-dark {
-            right: 330px;
-            top: 470px;
-            background: #171815;
-            color: #fff;
-            transform: rotate(-6deg);
+        .float-card-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--ink);
+            color: var(--goblin);
         }
+
+        .float-card-icon svg { width: 20px; height: 20px; }
+        .float-card strong { display: block; font-weight: 600; }
+        .float-card small { font-size: 13px; color: var(--grayish); }
     </style>
 </head>
 <body>
     <div class="text">
-        <div class="eyebrow">Studio indépendant · Développement web</div>
+        <div class="badge"><i></i>Disponible pour de nouveaux projets</div>
         <h1>
-            Du code<span class="dot">.</span><br>
-            Des idées<span class="dot">.</span><br>
-            <span class="accent">Du concret.</span>
+            Tes idées.
+            <em>Du code propre.</em>
+            Des apps qui<br>tournent.
         </h1>
     </div>
 
-    <div class="brand">GOBLIN<span>STUDIO</span></div>
-    <div class="stack">PHP · LARAVEL · VUE.JS</div>
+    <div class="brand"><span class="brand-mark"><img src="../images/avatar.webp" alt=""></span><b>Goblin<span>Studio</span></b></div>
+    <div class="url">goblin-studio.com</div>
 
-    <div class="ring"></div>
-    <div class="disc"></div>
-    <img class="avatar" src="../images/avatar.webp" alt="">
-    <div class="chip chip-light">PHP / LARAVEL</div>
-    <div class="chip chip-dark">CREATIVE DEVELOPER</div>
+    <div class="visual">
+        <svg class="shapes" viewBox="0 0 100 128" preserveAspectRatio="none">
+            <path class="c-sun" d="M60 34 A23 23 0 0 1 106 34 Z" transform="rotate(-14 83 34)"/>
+            <path class="c-blush" d="M-8 100 Q-8 70 24 68 Q24 98 -8 100 Z"/>
+            <path class="c-ink" d="M-10 42 L6 36 L0 54 Z"/>
+            <path class="c-green" d="M7 130 L9 46 Q21 31 35 41 Q49 51 61 37 Q75 23 91 35 L93 130 Z"/>
+        </svg>
+        <div class="frame"><img class="mascot" src="../images/avatar.webp" alt=""></div>
+    </div>
+
+    <div class="sticker sticker-sun">PHP · Laravel</div>
+
+    <div class="float-card">
+        <span class="float-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2"/><path d="M10 2v2"/><path d="M14 2v2"/></svg></span>
+        <span><strong>Codé avec du café</strong><small>Beaucoup de café, zéro template</small></span>
+    </div>
 </body>
 </html>

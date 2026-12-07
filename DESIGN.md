@@ -40,6 +40,8 @@ Footer        ink: links, socials, giant white "Goblin" wordmark, legal line und
 
 Motion stays subtle and is disabled under `prefers-reduced-motion` (stickers stop floating).
 
+**Social card.** `images/social-card.png` (1200×630) is rendered from `src/social-card.html` with headless Chrome (command at the top of that file). It repeats the hero: white background, "Disponible" badge, the three-line title with the serif middle line, the paper-cut collage with the mascot, a sun "PHP · Laravel" sticker and the "Codé avec du café" card. Bump `?v=` on `og:image` and `twitter:image` when it changes. The manifest's theme and background colours are white `#ffffff`, like the page and `theme-color`. Favicons (mascot on green) are unchanged.
+
 ---
 
 ## 1. Brand in one line

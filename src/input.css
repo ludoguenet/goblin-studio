@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "./social-card.html";
 
 @theme {
     --font-sans: 'Space Grotesk', system-ui, sans-serif;
