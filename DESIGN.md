@@ -4,6 +4,44 @@ The reference for every visual and copy decision on goblin-studio.com. Values he
 
 ---
 
+## 0. December 2026 redesign (supersedes older rules below where they conflict)
+
+Inspired by a landing page made of rounded panels, an italic serif accent and playful stickers, adapted to Goblin.
+
+**Colour.** Green `#9ef16e` stays the brand accent. Two secondary colours are added, **only** for stickers, the hero collage pieces, the À propos disc, the contact portrait, the blob row and every third project frame:
+
+| Token | Hex | Role | Contrast with ink |
+| --- | --- | --- | --- |
+| Sun | `#ffd84d` | Stickers, decorative discs, contact portrait | 12.9 ✅ |
+| Blush | `#ffb8d9` | Stickers, the "go." bubble | 11.1 ✅ |
+| Card | `#ffffff` | Page background, cards on mist | 17.8 ✅ |
+| Mist | `#efefe9` | Panels (Expertises, Méthode), chips | 15.4 ✅ |
+
+**Type.** Space Grotesk and DM Mono stay. Eyebrows are DM Mono 11px uppercase, tracked 0.12em. Intro rows use the smaller `.section-title-sm`. **Instrument Serif italic** (`.serif-accent`) sets one phrase per title, never body text. Titles are now sentence case, not uppercase.
+
+**Shapes.** Panels run almost edge to edge (`.panel-wrap`, 12px gutter, 8px on mobile), radius 32px (24px on mobile), content kept at 1160px inside. Cards 18–22px. Stickers are flat rectangles (4px radius); the FAQ questions are small white `.sticker-q`. Buttons, chips and socials are pills or circles. The nav is plain text links.
+
+**Components.** `.panel` (+ `-mist`, `-ink`, `-goblin`, `-bleed`), `.panel-wrap`, `.badge`, `.sticker` (+ `-goblin`, `-sun`, `-blush`, `-ink`, `-sm`, `-float`, `-q`), `.float-card`, `.cta-pill`, `.shapes` (full-bleed row of SVG-masked screenshots: circle, clover, half disc, scallop, squircle, arch, blob), `.features`, `.app-window`, `.browser`, `.steps`, `.faq` (native `<details>`).
+
+**Section rhythm.**
+
+```
+Header        white, plain text links (blurred on scroll)
+Hero          white: badge + title + cta-pill / paper-cut collage: green base with a wavy top (mascot on it, head out), sun half-moon, blush leaf, small ink triangle
+Métiers       white: small title + full-bleed blob row sitting on the next panel's top edge
+Expertises    mist panel: four compact white cards (round green icon)
+Projets       white: carousel, frames in green / mist / sun
+À propos      ink panel: title, facts, then the app window cut by the panel bottom (+ stickers, sun disc)
+Méthode       mist panel: browser mock + four steps (last one ink)
+FAQ           white: small white question stickers + accordion with plain chevrons
+Contact       green panel: form card + round portrait
+Footer        ink: links, socials, giant white "Goblin" wordmark, legal line under it
+```
+
+Motion stays subtle and is disabled under `prefers-reduced-motion` (stickers stop floating).
+
+---
+
 ## 1. Brand in one line
 
 | | |
