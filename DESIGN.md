@@ -21,13 +21,13 @@ Inspired by a landing page made of rounded panels, an italic serif accent and pl
 
 **Shapes.** Panels run almost edge to edge (`.panel-wrap`, 12px gutter, 8px on mobile), radius 32px (24px on mobile), content kept at 1160px inside. Cards 18–22px. Stickers are flat rectangles (4px radius); the FAQ questions are small white `.sticker-q`. Buttons, chips and socials are pills or circles. The nav is plain text links.
 
-**Components.** `.panel` (+ `-mist`, `-ink`, `-goblin`, `-bleed`), `.panel-wrap`, `.badge`, `.sticker` (+ `-goblin`, `-sun`, `-blush`, `-ink`, `-sm`, `-float`, `-q`), `.float-card`, `.cta-pill`, `.shapes` (full-bleed row of SVG-masked screenshots: circle, clover, half disc, scallop, squircle, arch, blob), `.features`, `.app-window`, `.browser`, `.steps`, `.faq` (native `<details>`).
+**Components.** `.panel` (+ `-mist`, `-ink`, `-goblin`, `-bleed`), `.panel-wrap`, `.badge`, `.sticker` (+ `-goblin`, `-sun`, `-blush`, `-ink`, `-sm`, `-float`, `-q`), `.float-card`, `.hero-actions` (dark button + underlined link), `.hero-facts` (3 facts under a hairline), `.shapes` (full-bleed row of SVG-masked screenshots: circle, clover, half disc, scallop, squircle, arch, blob), `.features`, `.app-window`, `.browser`, `.steps`, `.faq` (native `<details>`).
 
 **Section rhythm.**
 
 ```
 Header        white, plain text links (blurred on scroll)
-Hero          white: badge + title + cta-pill / mascot in front of a big green sun (circle), an ink sparkle top right, a small sun sparkle left, a blush dot bottom right
+Hero          white: badge + title + lead + button & "Voir les projets" link + 3 facts (24 h · FR · BE · Laravel) / mascot in front of a big green sun (circle), an ink sparkle top right, a small sun sparkle left, a blush dot bottom right
 Métiers       white: small title + full-bleed blob row sitting on the next panel's top edge
 Expertises    mist panel: four compact white cards (round green icon)
 Projets       white: carousel, frames in green / mist / sun

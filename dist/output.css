@@ -452,10 +452,6 @@
     --tw-leading: var(--leading-relaxed);
     line-height: var(--leading-relaxed);
   }
-  .leading-tight {
-    --tw-leading: var(--leading-tight);
-    line-height: var(--leading-tight);
-  }
   .font-medium {
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
@@ -1121,44 +1117,61 @@ body {
       gap: 56px;
     }
   }
-  .cta-pill {
+  .hero-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
-    width: 100%;
-    max-width: 480px;
-    padding: 8px 8px 8px 16px;
-    border-radius: 999px;
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
-    box-shadow: 0 16px 32px -24px rgb(23 24 21 / 0.45);
+    gap: 12px 28px;
   }
-  .cta-pill-icon {
-    width: 32px;
-    height: 32px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--color-mist);
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
   }
-  .cta-pill-icon svg {
+  .hero-link svg {
     width: 16px;
     height: 16px;
+    transition: transform 200ms var(--ease-out);
   }
-  .cta-pill .btn {
-    margin-left: auto;
-    height: 44px;
-    padding: 0 20px;
+  .hero-link:hover svg {
+    transform: translateY(3px);
   }
-  @media (max-width: 420px) {
-    .cta-pill-text {
-      display: none;
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0 40px;
+    max-width: 520px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-line);
+  }
+  .hero-facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hero-facts strong {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .hero-facts span {
+    font-size: 0.875rem;
+    color: var(--color-grayish);
+  }
+  @media (max-width: 480px) {
+    .hero-facts {
+      gap: 0 20px;
     }
-    .cta-pill .btn {
-      margin-left: 0;
-      flex: 1;
-      justify-content: center;
+    .hero-facts strong {
+      font-size: 1.2rem;
+    }
+    .hero-facts span {
+      font-size: 0.75rem;
     }
   }
   .hero-visual {
