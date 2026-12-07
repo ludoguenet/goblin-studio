@@ -19,7 +19,7 @@
   "license": "ISC",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "serve": "^14.2.8",
     "tailwindcss": "^4.3.5"
   }
