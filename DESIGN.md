@@ -8,7 +8,7 @@ The reference for every visual and copy decision on goblin-studio.com. Values he
 
 Inspired by a landing page made of rounded panels, an italic serif accent and playful stickers, adapted to Goblin.
 
-**Colour.** Green `#9ef16e` stays the brand accent. Two secondary colours are added, **only** for stickers, the hero collage pieces, the À propos disc, the contact portrait, the blob row and every third project frame:
+**Colour.** Green `#9ef16e` stays the brand accent. Two secondary colours are added, **only** for stickers, the hero sparkle and dot, the À propos disc, the contact portrait, the blob row and every third project frame:
 
 | Token | Hex | Role | Contrast with ink |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Inspired by a landing page made of rounded panels, an italic serif accent and pl
 
 ```
 Header        white, plain text links (blurred on scroll)
-Hero          white: badge + title + cta-pill / paper-cut collage: green base with a wavy top (mascot on it, head out), sun half-moon, blush leaf, small ink triangle
+Hero          white: badge + title + cta-pill / mascot in front of a big green sun (circle), an ink sparkle top right, a small sun sparkle left, a blush dot bottom right
 Métiers       white: small title + full-bleed blob row sitting on the next panel's top edge
 Expertises    mist panel: four compact white cards (round green icon)
 Projets       white: carousel, frames in green / mist / sun
@@ -40,7 +40,7 @@ Footer        ink: links, socials, giant white "Goblin" wordmark, legal line und
 
 Motion stays subtle and is disabled under `prefers-reduced-motion` (stickers stop floating).
 
-**Social card.** `images/social-card.png` (1200×630) is rendered from `src/social-card.html` with headless Chrome (command at the top of that file). It repeats the hero: white background, "Disponible" badge, the three-line title with the serif middle line, the paper-cut collage with the mascot, a sun "PHP · Laravel" sticker and the "Codé avec du café" card. Bump `?v=` on `og:image` and `twitter:image` when it changes. The manifest's theme and background colours are white `#ffffff`, like the page and `theme-color`. Favicons (mascot on green) are unchanged.
+**Social card.** `images/social-card.png` (1200×630) is rendered from `src/social-card.html` with headless Chrome (command at the top of that file). It repeats the hero: white background, "Disponible" badge, the three-line title with the serif middle line, the green sun with the mascot and sparkles, a sun "PHP · Laravel" sticker and the "Codé avec du café" card. Bump `?v=` on `og:image` and `twitter:image` when it changes. The manifest's theme and background colours are white `#ffffff`, like the page and `theme-color`. Favicons (mascot on green) are unchanged.
 
 ---
 

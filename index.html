@@ -18,7 +18,7 @@
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="Goblin Studio — Développement web sur mesure">
     <meta property="og:description" content="Applications web sur mesure, outils métier et API en PHP / Laravel. Tes idées, du code propre, des apps qui tournent.">
-    <meta property="og:image" content="https://www.goblin-studio.com/images/social-card.png?v=6">
+    <meta property="og:image" content="https://www.goblin-studio.com/images/social-card.png?v=7">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Goblin Studio — Tes idées. Du code propre. Des apps qui tournent.">
@@ -26,7 +26,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://www.goblin-studio.com/images/social-card.png?v=6">
+    <meta name="twitter:image" content="https://www.goblin-studio.com/images/social-card.png?v=7">
     <meta name="twitter:title" content="Goblin Studio — Développement web sur mesure">
     <meta name="twitter:description" content="Applications web sur mesure, outils métier et API en PHP / Laravel. Tes idées, du code propre, des apps qui tournent.">
     <meta name="twitter:site" content="@LudovicGuenet">
@@ -281,10 +281,10 @@
 
             <div class="hero-visual">
                 <svg class="hero-shapes" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true">
-                    <path class="c-sun" d="M60 34 A23 23 0 0 1 106 34 Z" transform="rotate(-14 83 34)"/>
-                    <path class="c-blush" d="M-8 100 Q-8 70 24 68 Q24 98 -8 100 Z"/>
-                    <path class="c-ink" d="M-10 42 L6 36 L0 54 Z"/>
-                    <path class="c-green" d="M7 126.5 L9 46 Q21 31 35 41 Q49 51 61 37 Q75 23 91 35 L93 126.5 Z"/>
+                    <circle class="c-green" cx="50" cy="58" r="44"/>
+                    <path class="c-ink" d="M84 16 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5Z"/>
+                    <path class="c-sun" d="M10 30 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6Z"/>
+                    <circle class="c-blush" cx="90" cy="92" r="6"/>
                 </svg>
                 <div class="hero-frame">
                     <img class="hero-mascot" src="/images/avatar.webp" alt="Avatar de Ludo, le développeur derrière Goblin Studio" width="700" height="1177" fetchpriority="high">
@@ -306,15 +306,13 @@
                 <p class="text-sm text-grayish max-w-xs">Immobilier, santé, e-commerce, collectivités : chaque projet part d'un vrai besoin, pas d'un template.</p>
             </div>
 
-            <ul class="shapes" aria-hidden="true">
-                <li class="shape m-1"><img src="/images/portfolio/youhome.png" alt="" loading="lazy" decoding="async"></li>
-                <li class="shape m-2"><img src="/images/portfolio/ophtime.png" alt="" loading="lazy" decoding="async"></li>
-                <li class="shape m-3"><img src="/images/portfolio/stockath.png" alt="" loading="lazy" decoding="async"></li>
-                <li class="shape m-4"><img src="/images/portfolio/aubange.png" alt="" loading="lazy" decoding="async"></li>
-                <li class="shape m-5"><img src="/images/portfolio/jecherche.png" alt="" loading="lazy" decoding="async"></li>
-                <li class="shape m-6"><img src="/images/portfolio/belart.png" alt="" loading="lazy" decoding="async"></li>
-                <li class="shape m-7"><img src="/images/portfolio/ophtime.png" alt="" loading="lazy" decoding="async"></li>
-                <li class="shape m-8"><img src="/images/portfolio/youhome.png" alt="" loading="lazy" decoding="async"></li>
+            <ul class="shapes" data-shapes aria-label="Quelques projets réalisés">
+                <li class="shape mk-2"><a href="#projets" aria-label="YouHome, voir les projets"><img src="/images/portfolio/youhome.png" alt="" loading="lazy" decoding="async" draggable="false"></a></li>
+                <li class="shape mk-3"><a href="#projets" aria-label="Ophtime, voir les projets"><img src="/images/portfolio/ophtime.png" alt="" loading="lazy" decoding="async" draggable="false"></a></li>
+                <li class="shape mk-4"><a href="#projets" aria-label="Stock Ath, voir les projets"><img src="/images/portfolio/stockath.png" alt="" loading="lazy" decoding="async" draggable="false"></a></li>
+                <li class="shape mk-6"><a href="#projets" aria-label="Aubange, voir les projets"><img src="/images/portfolio/aubange.png" alt="" loading="lazy" decoding="async" draggable="false"></a></li>
+                <li class="shape mk-7"><a href="#projets" aria-label="JeCherche, voir les projets"><img src="/images/portfolio/jecherche.png" alt="" loading="lazy" decoding="async" draggable="false"></a></li>
+                <li class="shape mk-8"><a href="#projets" aria-label="Belart, voir les projets"><img src="/images/portfolio/belart.png" alt="" loading="lazy" decoding="async" draggable="false"></a></li>
             </ul>
         </section>
 
@@ -744,7 +742,7 @@
 
             <div class="pt-6 pb-8 flex flex-col sm:flex-row justify-between gap-4 font-mono text-xs text-paper/50">
                 <span>© <span id="footer-year"></span> Goblin Studio · <abbr title="Système d'Identification du Répertoire des Établissements" class="no-underline">SIRET</abbr> 514 715 374 00021</span>
-                <span>Fait main, avec du café</span>
+                <span>Infusé au café, servi en production.</span>
             </div>
         </div>
     </footer>
@@ -842,6 +840,29 @@
                 });
             }, { passive: true });
         })();
+
+        // Shapes row: drag with the mouse when it overflows (touch scrolls natively)
+        document.querySelectorAll('[data-shapes]').forEach(function(row) {
+            var startX = 0, startLeft = 0, dragging = false, moved = false;
+            row.addEventListener('pointerdown', function(e) {
+                if (e.pointerType !== 'mouse' || e.button !== 0) return;
+                dragging = true; moved = false; startX = e.clientX; startLeft = row.scrollLeft;
+                row.classList.add('is-dragging');
+            });
+            window.addEventListener('pointermove', function(e) {
+                if (!dragging) return;
+                var dx = e.clientX - startX;
+                if (Math.abs(dx) > 4) moved = true;
+                row.scrollLeft = startLeft - dx;
+            });
+            window.addEventListener('pointerup', function() {
+                if (!dragging) return;
+                dragging = false; row.classList.remove('is-dragging');
+            });
+            row.addEventListener('click', function(e) {
+                if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+            }, true);
+        });
 
         // Projects carousel: native scroll-snap, header arrows, counter, mouse drag, drag cursor
         document.querySelectorAll('[data-carousel]').forEach(function(root) {
