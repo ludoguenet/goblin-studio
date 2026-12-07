@@ -1689,6 +1689,258 @@ body {
     .stagger-1 { transition-delay: 60ms; }
     .stagger-2 { transition-delay: 120ms; }
     .stagger-3 { transition-delay: 180ms; }
+
+    /* ------------------------------------------------------------ */
+    /* Marketing blocks: minimal, soft surfaces, no borders         */
+    /* ------------------------------------------------------------ */
+    .btn-outline {
+        --btn-bg: transparent;
+        --btn-fg: var(--color-ink);
+        --btn-border: var(--color-ink);
+    }
+
+    .btn-glyph { display: inline-flex; margin-right: 10px; position: relative; z-index: 1; }
+    .btn-glyph svg { width: 18px; height: 18px; }
+
+    /* Hero reassurance line */
+    .hero-reassure {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--color-grayish);
+    }
+    .hero-reassure span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-reassure span::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--color-goblin) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171815' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 10px no-repeat;
+    }
+
+    /* Scrolling band of projects and sectors */
+    .marquee {
+        overflow: hidden;
+        padding-block: 26px;
+        border-block: 1px solid var(--color-line);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-group { display: flex; align-items: center; gap: 28px; padding-right: 28px; }
+    .marquee-group span { font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 500; letter-spacing: -0.02em; white-space: nowrap; color: var(--color-grayish); }
+    .marquee-group span:nth-of-type(even) { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+    .marquee-group svg { width: 12px; height: 12px; fill: var(--color-goblin); flex-shrink: 0; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @media (max-width: 768px) { .marquee { padding-block: 18px; } }
+
+    /* Two big offer cards */
+    .offers { display: grid; gap: 20px; }
+    @media (min-width: 900px) { .offers { grid-template-columns: 1fr 1fr; } }
+    .offer {
+        background: var(--color-card);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgb(23 24 21 / 0.04), 0 24px 48px -28px rgb(23 24 21 / 0.22);
+        display: flex;
+        flex-direction: column;
+    }
+    .offer-visual {
+        position: relative;
+        height: 280px;
+        overflow: hidden;
+        background: #f7f7f3;
+        padding: 40px 48px 0;
+    }
+    .offer-disc {
+        position: absolute;
+        left: 82%;
+        top: 12%;
+        width: 46%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        background: var(--color-blush);
+    }
+    .offer-sun .offer-disc { background: var(--color-sun); }
+    .offer-visual .app-window { border: 0; border-radius: 14px; box-shadow: 0 20px 40px -20px rgb(23 24 21 / 0.35); }
+    .offer-visual .app-window img { aspect-ratio: 16 / 10; }
+    .offer-body { padding: 32px 36px 36px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+    .offer-title { font-size: clamp(1.75rem, 2.6vw, 2.4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+    .offer-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 24px;
+        width: 100%;
+        margin-top: 24px;
+    }
+    .offer-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 0;
+        border-bottom: 1px solid var(--color-line);
+        font-weight: 400;
+        font-size: 0.95rem;
+    }
+    .offer-list li::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--color-blush);
+    }
+    .offer-sun .offer-list li::before { background: var(--color-sun); }
+    .offer-body .btn { margin-top: auto; }
+    .offer-list + .btn { margin-top: 32px; }
+    @media (max-width: 560px) {
+        .offer-visual { height: 200px; padding: 24px 24px 0; }
+        .offer-body { padding: 24px; }
+        .offer-list { grid-template-columns: 1fr; }
+    }
+
+    /* Sector chips */
+    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .chips-label { font-size: 0.875rem; color: var(--color-grayish); margin-right: 6px; }
+    .chip {
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        background: var(--color-mist);
+        transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+    }
+    .chip:hover { background: var(--color-goblin); }
+
+    /* « Pourquoi moi » bento: soft tinted tiles */
+    .bento { display: grid; gap: 22px; }
+    @media (min-width: 900px) {
+        .bento { grid-template-columns: 1.6fr 1fr 1fr; grid-template-rows: auto auto; }
+        .bento-big { grid-row: span 2; }
+    }
+    @media (min-width: 600px) and (max-width: 899px) {
+        .bento { grid-template-columns: 1fr 1fr; }
+        .bento-big { grid-column: span 2; }
+    }
+    .bento-card {
+        position: relative;
+        padding: 32px;
+        border-radius: 24px;
+        background: var(--color-mist);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .bento-card h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+    .bento-card p { color: var(--color-grayish); font-size: 0.95rem; }
+    .bento-num { font-family: var(--font-mono); font-size: 12px; color: var(--color-grayish); }
+    .bento-big { background: var(--color-goblin); justify-content: flex-end; padding: 40px; min-height: 340px; }
+    .bento-big h3 { font-size: clamp(2rem, 3.4vw, 3.25rem); letter-spacing: -0.045em; line-height: 1; max-width: 12ch; }
+    .bento-big p { color: var(--color-ink); max-width: 44ch; font-size: 1.05rem; }
+    .bento-big .bento-num { margin-bottom: auto; color: var(--color-ink); }
+    .bento-sun { background: #fff4c7; }
+    .bento-blush { background: #ffe6f1; }
+    .bento-sun p, .bento-blush p { color: var(--color-ink); }
+    .bento-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+
+    /* Big final call to action */
+    .cta-band {
+        text-align: center;
+        background-color: var(--color-goblin);
+    }
+    .cta-band-inner { max-width: 900px; }
+    .cta-band-title { font-size: clamp(2.5rem, 6.4vw, 5.5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; }
+    .cta-band-title .serif-accent { display: block; }
+
+    .contact-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .contact-wa { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 500; padding: 6px 14px 6px 10px; border-radius: 999px; background: var(--color-card); transition: background-color 150ms var(--ease-out); }
+    .contact-wa:hover { background: var(--color-goblin); }
+    .contact-wa svg { width: 16px; height: 16px; }
+
+    /* ------------------------------------------------------------ */
+    /* WhatsApp chat widget                                         */
+    /* ------------------------------------------------------------ */
+    .wa { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .wa-launcher {
+        position: relative;
+        width: 60px;
+        height: 60px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--color-ink);
+        color: var(--color-goblin);
+        box-shadow: 0 16px 32px -16px rgb(23 24 21 / 0.6);
+        transition: transform 200ms var(--ease-out);
+    }
+    .wa-launcher:hover { transform: scale(1.06); }
+    .wa-launcher svg { width: 28px; height: 28px; }
+    .wa-badge { position: absolute; top: 3px; right: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-goblin); border: 2px solid var(--color-ink); }
+    .wa.is-open .wa-badge { display: none; }
+    .wa-teaser {
+        position: absolute;
+        right: 72px;
+        bottom: 14px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--color-card);
+        font-size: 0.8rem;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 10px 20px -12px rgb(23 24 21 / 0.45);
+        animation: wa-pop 300ms var(--ease-out);
+    }
+    .wa-panel {
+        width: 340px;
+        max-width: calc(100vw - 32px);
+        border-radius: 22px;
+        overflow: hidden;
+        background: var(--color-card);
+        box-shadow: 0 2px 6px rgb(23 24 21 / 0.06), 0 30px 60px -24px rgb(23 24 21 / 0.35);
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+        transform-origin: bottom right;
+        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .wa.is-open .wa-panel { opacity: 1; transform: none; }
+    .wa-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--color-goblin); }
+    .wa-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--color-card); }
+    .wa-who { display: flex; flex-direction: column; line-height: 1.25; flex: 1; }
+    .wa-who strong { font-size: 0.95rem; }
+    .wa-who span { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; }
+    .wa-dot { width: 8px; height: 8px; border-radius: 50%; background: #1f8f3a; }
+    .wa-close { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+    .wa-close:hover { background: rgb(23 24 21 / 0.1); }
+    .wa-close svg { width: 18px; height: 18px; }
+    .wa-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #f7f7f3; }
+    .wa-bubble { align-self: flex-start; max-width: 92%; padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: var(--color-card); box-shadow: 0 1px 2px rgb(23 24 21 / 0.06); font-size: 0.875rem; line-height: 1.45; }
+    .wa-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wa-chips button { padding: 6px 12px; border-radius: 999px; background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-line); font-size: 0.78rem; font-weight: 500; }
+    .wa-chips button:hover { background: var(--color-goblin); }
+    .wa-form { display: flex; flex-direction: column; gap: 10px; }
+    .wa-form textarea { width: 100%; resize: none; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--color-line); background: var(--color-card); font: inherit; font-size: 0.875rem; }
+    .wa-form textarea:focus { outline: 2px solid var(--color-goblin); outline-offset: 1px; }
+    .wa-send { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font-weight: 500; font-size: 0.9rem; }
+    .wa-send svg { width: 18px; height: 18px; color: var(--color-goblin); }
+    .wa-send:hover { background: #2b2c28; }
+    .wa-note { font-size: 0.75rem; color: var(--color-grayish); text-align: center; }
+    .wa-note a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 2px; }
+    @keyframes wa-pop { from { opacity: 0; transform: translateX(8px); } }
+
+    /* The back-to-top button sits above the chat launcher */
+    .to-top { bottom: 96px; right: 26px; }
+
+    @media (max-width: 768px) {
+        .wa { right: 16px; bottom: 16px; }
+        .wa-launcher { width: 54px; height: 54px; }
+        .to-top { bottom: 82px; right: 19px; }
+        .wa-panel { position: fixed; left: 8px; right: 8px; bottom: 82px; width: auto; max-width: none; }
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
