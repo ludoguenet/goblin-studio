@@ -378,7 +378,7 @@ The form reads like a message to Ludo:
 ## 8. Imagery
 
 - **Avatar** (`images/avatar.webp`, 700 × 1177, transparent): used **once**, in front of the hero disc. Never duplicate it on the page; its only motion is the ±2° cursor sway.
-- **Portfolio screenshots** (`images/portfolio/*.png`): real pages, top-cropped, `object-fit: cover`. No browser chrome or fake traffic-light dots.
+- **Portfolio screenshots** (`images/portfolio/*.webp`, made from the `.png` sources with `cwebp -q 78 -resize 1600 0`, always with `width`/`height` on the `<img>`): real pages, top-cropped, `object-fit: cover`. No browser chrome or fake traffic-light dots.
 - **Social card** (`images/social-card.png`, 1200 × 630) follows the same paper / ink / goblin palette.
 - No stock photos, 3D blobs, gradients, AI-looking illustrations or text baked into images.
 
