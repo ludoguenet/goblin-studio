@@ -4,7 +4,7 @@
   "description": "Goblin Studio - Agence de développement web",
   "scripts": {
     "dev": "concurrently \"npm run watch\" \"npm run serve\"",
-    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
+    "build": "node src/pages/build.mjs && npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --minify",
     "watch": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch",
     "serve": "serve -l 3000"
   },

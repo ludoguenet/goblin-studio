@@ -412,6 +412,7 @@
             </ul>
 
             <p class="text-center text-sm font-medium mt-10 fade-up">Pas de template recyclé : ton outil est écrit pour toi, et tu sais toujours à qui tu parles.</p>
+            <div class="chips justify-center mt-8 fade-up"><span class="chips-label">En détail</span><a href="/developpeur-laravel/" class="chip">Développeur Laravel</a><a href="/application-metier-sur-mesure/" class="chip">Application métier</a><a href="/developpement-api/" class="chip">API &amp; intégrations</a><a href="/refonte-maintenance-application-web/" class="chip">Refonte &amp; maintenance</a><a href="/developpeur-web-normandie/" class="chip">Développeur web en Normandie</a></div>
         </section>
         </div>
 
@@ -847,6 +848,15 @@
                     <p class="text-paper/60 text-sm mt-2 max-w-xs">Applications web sur mesure en PHP / Laravel. Studio indépendant en Normandie, pour la France et la Belgique.</p>
                 </div>
 
+                <div class="flex flex-col sm:flex-row gap-10 md:gap-16 self-start">
+                <nav class="footer-services" aria-label="Services">
+                    <span class="font-mono text-xs text-paper/50">Services</span>
+                    <a href="/developpeur-laravel/" class="footer-link">Développeur Laravel</a>
+                    <a href="/application-metier-sur-mesure/" class="footer-link">Application métier sur mesure</a>
+                    <a href="/developpement-api/" class="footer-link">API &amp; intégrations</a>
+                    <a href="/refonte-maintenance-application-web/" class="footer-link">Refonte &amp; maintenance</a>
+                    <a href="/developpeur-web-normandie/" class="footer-link">Développeur web en Normandie</a>
+                </nav>
                 <nav class="grid grid-cols-2 gap-x-12 gap-y-3 text-sm text-paper/70 self-start" aria-label="Navigation de pied de page">
                     <a href="#services" class="footer-link">Expertises</a>
                     <a href="#projets" class="footer-link">Projets</a>
@@ -856,6 +866,7 @@
                     <a href="#faq" class="footer-link">FAQ</a>
                     <a href="#contact" class="footer-link">Contact</a>
                 </nav>
+                </div>
             </div>
 
             <div class="mt-12 flex flex-wrap items-center gap-3">
@@ -943,335 +954,6 @@
     </div>
 
 
-    <script>
-        document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-        // Mobile navigation
-        var menuButton = document.getElementById('menu-button');
-        var mobileMenu = document.getElementById('mobile-menu');
-
-        function setMenu(open) {
-            mobileMenu.classList.toggle('open', open);
-            menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-            menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-            menuButton.classList.toggle('is-open', open);
-        }
-
-        menuButton.addEventListener('click', function() {
-            setMenu(!mobileMenu.classList.contains('open'));
-        });
-        mobileMenu.querySelectorAll('a').forEach(function(link) {
-            link.addEventListener('click', function() { setMenu(false); });
-        });
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
-                setMenu(false);
-                menuButton.focus();
-            }
-        });
-
-        // Reveal on scroll
-        var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Navbar: sliding highlight, current section, compact state on scroll
-        (function() {
-            var header = document.querySelector('[data-header]');
-            var nav = document.querySelector('[data-nav]');
-            if (!header || !nav) return;
-            var indicator = nav.querySelector('.nav-indicator');
-            var links = Array.prototype.slice.call(nav.querySelectorAll('.nav-link'));
-            var current = null;
-
-            function moveTo(link) {
-                if (!link) { indicator.classList.remove('is-on'); return; }
-                indicator.style.width = link.offsetWidth + 'px';
-                indicator.style.transform = 'translateX(' + link.offsetLeft + 'px)';
-                indicator.classList.add('is-on');
-            }
-            links.forEach(function(link) {
-                link.addEventListener('mouseenter', function() { moveTo(link); });
-                link.addEventListener('focus', function() { moveTo(link); });
-            });
-            nav.addEventListener('mouseleave', function() { moveTo(current); });
-
-            if ('IntersectionObserver' in window) {
-                var spy = new IntersectionObserver(function(entries) {
-                    entries.forEach(function(entry) {
-                        if (!entry.isIntersecting) return;
-                        current = links.filter(function(l) { return l.getAttribute('href') === '#' + entry.target.id; })[0] || null;
-                        links.forEach(function(l) { l.classList.toggle('is-current', l === current); });
-                        if (!nav.matches(':hover')) moveTo(current);
-                    });
-                }, { rootMargin: '-45% 0px -50% 0px' });
-                ['projets', 'services', 'about', 'methode', 'faq', 'contact'].forEach(function(id) {
-                    var el = document.getElementById(id);
-                    if (el) spy.observe(el);
-                });
-            }
-
-            var ticking = false;
-            window.addEventListener('scroll', function() {
-                if (ticking) return;
-                ticking = true;
-                requestAnimationFrame(function() {
-                    ticking = false;
-                    header.classList.toggle('is-scrolled', window.scrollY > 24);
-                    if (window.scrollY < 200 && current) {
-                        current = null;
-                        links.forEach(function(l) { l.classList.remove('is-current'); });
-                        if (!nav.matches(':hover')) moveTo(null);
-                    }
-                });
-            }, { passive: true });
-        })();
-
-        // WhatsApp chat widget: compose here, continue on wa.me
-        (function() {
-            var root = document.querySelector('[data-wa]');
-            if (!root) return;
-            var NUMBER = '33642498653';
-            var panel = root.querySelector('.wa-panel');
-            var toggle = root.querySelector('[data-wa-toggle]');
-            var teaser = root.querySelector('[data-wa-teaser]');
-            var field = root.querySelector('#wa-message');
-            function open(topic) {
-                if (topic && !field.value.trim()) field.value = topic + ' ';
-                panel.hidden = false;
-                void panel.offsetHeight; // reflow so the pop-in transition runs
-                root.classList.add('is-open');
-                toggle.setAttribute('aria-expanded', 'true');
-                teaser.hidden = true;
-                try { sessionStorage.setItem('wa-teased', '1'); } catch (e) {}
-                setTimeout(function() { field.focus(); field.setSelectionRange(field.value.length, field.value.length); }, 60);
-            }
-            function close(focusBack) {
-                root.classList.remove('is-open');
-                toggle.setAttribute('aria-expanded', 'false');
-                setTimeout(function() { if (!root.classList.contains('is-open')) panel.hidden = true; }, 200);
-                if (focusBack) toggle.focus();
-            }
-            toggle.addEventListener('click', function() {
-                root.classList.contains('is-open') ? close(false) : open();
-            });
-            root.querySelectorAll('[data-wa-close]').forEach(function(el) {
-                el.addEventListener('click', function() { close(el.tagName === 'BUTTON'); });
-            });
-            root.querySelectorAll('[data-wa-chip]').forEach(function(chip) {
-                chip.addEventListener('click', function() {
-                    field.value = chip.getAttribute('data-wa-chip') + ' ';
-                    field.focus();
-                });
-            });
-            root.querySelector('[data-wa-form]').addEventListener('submit', function(e) {
-                e.preventDefault();
-                var text = field.value.trim() || "Bonjour Ludo, j'ai un projet et j'aimerais en parler.";
-                window.open('https://wa.me/' + NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-            });
-            document.querySelectorAll('[data-wa-open]').forEach(function(btn) {
-                btn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    open(btn.getAttribute('data-wa-topic'));
-                });
-            });
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && root.classList.contains('is-open')) close(true);
-            });
-            document.addEventListener('click', function(e) {
-                if (root.classList.contains('is-open') && !root.contains(e.target) && !e.target.closest('[data-wa-open]')) close(false);
-            });
-            var teased = false;
-            try { teased = sessionStorage.getItem('wa-teased') === '1'; } catch (e) {}
-            if (!teased) {
-                setTimeout(function() {
-                    if (root.classList.contains('is-open')) return;
-                    teaser.hidden = false;
-                    try { sessionStorage.setItem('wa-teased', '1'); } catch (e) {}
-                }, 4000);
-                teaser.addEventListener('click', function() { open(); });
-            }
-        })();
-
-        // Shapes row: drag with the mouse when it overflows (touch scrolls natively)
-        document.querySelectorAll('[data-shapes]').forEach(function(row) {
-            var startX = 0, startLeft = 0, dragging = false, moved = false;
-            row.addEventListener('pointerdown', function(e) {
-                if (e.pointerType !== 'mouse' || e.button !== 0) return;
-                dragging = true; moved = false; startX = e.clientX; startLeft = row.scrollLeft;
-                row.classList.add('is-dragging');
-            });
-            window.addEventListener('pointermove', function(e) {
-                if (!dragging) return;
-                var dx = e.clientX - startX;
-                if (Math.abs(dx) > 4) moved = true;
-                row.scrollLeft = startLeft - dx;
-            });
-            window.addEventListener('pointerup', function() {
-                if (!dragging) return;
-                dragging = false; row.classList.remove('is-dragging');
-            });
-            row.addEventListener('click', function(e) {
-                if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
-            }, true);
-        });
-
-        // Projects carousel: native scroll-snap, header arrows, counter, mouse drag, drag cursor
-        document.querySelectorAll('[data-carousel]').forEach(function(root) {
-            var section = root.closest('section');
-            var track = root.querySelector('.car-track');
-            var slides = track.querySelectorAll('.car-slide');
-            var current = section.querySelector('[data-car-current]');
-            var prev = section.querySelector('[data-car-prev]');
-            var next = section.querySelector('[data-car-next]');
-            var cursor = root.querySelector('.car-cursor');
-
-            function step() {
-                return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
-            }
-            function index() {
-                return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step())));
-            }
-            function update() {
-                var i = index();
-                var max = track.scrollWidth - track.clientWidth;
-                var atEnd = track.scrollLeft >= max - 4;
-                if (atEnd) i = slides.length - 1;
-                current.textContent = String(i + 1).padStart(2, '0');
-                prev.disabled = track.scrollLeft <= 4;
-                next.disabled = atEnd;
-            }
-            function go(dir) {
-                track.scrollBy({ left: dir * step(), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-            }
-            prev.addEventListener('click', function() { go(-1); });
-            next.addEventListener('click', function() { go(1); });
-            track.addEventListener('scroll', function() { requestAnimationFrame(update); }, { passive: true });
-            window.addEventListener('resize', update);
-
-            // Drag cursor (mouse only)
-            var fine = window.matchMedia('(pointer: fine)').matches;
-            if (fine) {
-                root.classList.add('has-cursor');
-                track.addEventListener('pointerenter', function() { cursor.classList.add('is-on'); });
-                track.addEventListener('pointerleave', function() { cursor.classList.remove('is-on'); });
-                track.addEventListener('pointermove', function(e) {
-                    var r = root.getBoundingClientRect();
-                    cursor.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
-                });
-            }
-
-            // Drag with the mouse (touch already scrolls natively)
-            var startX = 0, startLeft = 0, dragging = false, moved = false;
-            track.addEventListener('pointerdown', function(e) {
-                if (e.pointerType !== 'mouse' || e.button !== 0) return;
-                dragging = true; moved = false;
-                startX = e.clientX; startLeft = track.scrollLeft;
-                track.classList.add('is-dragging');
-                cursor.classList.add('is-pressed');
-            });
-            window.addEventListener('pointermove', function(e) {
-                if (!dragging) return;
-                var dx = e.clientX - startX;
-                if (Math.abs(dx) > 4) moved = true;
-                track.scrollLeft = startLeft - dx;
-            });
-            window.addEventListener('pointerup', function() {
-                if (!dragging) return;
-                dragging = false;
-                track.classList.remove('is-dragging');
-                cursor.classList.remove('is-pressed');
-                var i = index();
-                track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
-            });
-            track.addEventListener('click', function(e) {
-                if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
-            }, true);
-            track.addEventListener('dragstart', function(e) { e.preventDefault(); });
-
-            update();
-        });
-
-        // Back to top: appears after the hero, ring shows reading progress
-        (function() {
-            var btn = document.querySelector('[data-to-top]');
-            if (!btn) return;
-            var bar = btn.querySelector('.to-top-bar');
-            var hero = document.querySelector('.hero');
-            var ticking = false;
-            function update() {
-                ticking = false;
-                var max = document.documentElement.scrollHeight - window.innerHeight;
-                var p = max > 0 ? window.scrollY / max : 0;
-                bar.style.strokeDashoffset = (100 - p * 100).toFixed(2);
-                btn.classList.toggle('is-on', window.scrollY > (hero ? hero.offsetHeight * 0.8 : 600));
-            }
-            window.addEventListener('scroll', function() {
-                if (!ticking) { ticking = true; requestAnimationFrame(update); }
-            }, { passive: true });
-            window.addEventListener('resize', update);
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-                btn.blur();
-            });
-            update();
-        })();
-
-        if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-            var fadeObserver = new IntersectionObserver(function(entries) {
-                entries.forEach(function(entry) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        fadeObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-            document.querySelectorAll('.fade-up').forEach(function(el) {
-                fadeObserver.observe(el);
-            });
-        } else {
-            document.querySelectorAll('.fade-up').forEach(function(el) {
-                el.classList.add('is-visible');
-            });
-        }
-
-        function setBtnLabel(btn, text) {
-            var label = btn.querySelector('.btn-label');
-            label.setAttribute('data-label', text);
-            label.firstElementChild.textContent = text;
-        }
-
-        // Contact form
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            var form = this;
-            var btn = document.getElementById('form-submit-btn');
-            var status = document.getElementById('form-status');
-
-            btn.disabled = true;
-            setBtnLabel(btn, 'Envoi en cours…');
-            status.className = 'mt-4 text-sm font-medium hidden';
-
-            fetch(form.action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: { 'Accept': 'application/json' }
-            }).then(function(response) {
-                if (response.ok) {
-                    status.textContent = 'Message envoyé. Je te réponds sous 24 heures';
-                    status.className = 'mt-4 text-sm font-medium text-ink';
-                    form.reset();
-                } else {
-                    throw new Error('Form submission failed');
-                }
-            }).catch(function() {
-                status.textContent = "L'envoi a échoué. Réessaie ou écris-moi directement par email.";
-                status.className = 'mt-4 text-sm font-medium text-red-700';
-            }).finally(function() {
-                btn.disabled = false;
-                setBtnLabel(btn, 'Envoyer le message');
-            });
-        });
-    </script>
+    <script src="/js/site.js"></script>
 </body>
 </html>
