@@ -32,6 +32,7 @@ Métiers       white: small title + full-bleed blob row sitting on the next pane
 Expertises    mist panel: four compact white cards (round green icon)
 Projets       white: carousel, frames in green / mist / sun
 À propos      ink panel: title, facts, then the app window cut by the panel bottom (+ stickers, sun disc)
+YouTube       white: « Je code pour toi, je l'enseigne aux devs. » + green-dot list + « Voir la chaîne » / « S'abonner » / thumbnail player (green disc, sun + blush stickers, « Prof pour les devs » float card, play button on hover)
 Méthode       mist panel: browser mock + four steps (last one ink)
 FAQ           white: small white question stickers + accordion with plain chevrons
 Contact       green panel: form card + round portrait
@@ -41,6 +42,8 @@ Footer        ink: links, socials, giant white "Goblin" wordmark, legal line und
 Motion stays subtle and is disabled under `prefers-reduced-motion` (stickers stop floating).
 
 **Marketing blocks (Dec 2026, minimal, after William Eerhard's « Apply. » shot).** Soft and borderless: white or mist surfaces, 24–28px radius, soft shadows, flat colour dots and discs, never ink borders, offset shadows or hatching. `.hero-reassure` (two green check circles under the hero buttons), `.marquee` (light band between hairlines, grey project names and sectors, small green sparkles, edge fade, paused on hover), `.offers` / `.offer` (two white cards with a soft shadow in Expertises: warm-grey visual with a blush or sun disc and a borderless app window, list with line separators and round dots, CTA that opens WhatsApp), `.chips` (mist « Par secteur » pills under Projets, each opens WhatsApp prefilled), `.bento` (« Pourquoi moi »: big green tile + mist / pale sun `#fff4c7` / pale blush `#ffe6f1` tiles), `.cta-band` (plain green panel, huge title, WhatsApp + form buttons) before Contact, which is now `panel-mist`. No reviews and no prices on the page.
+
+**YouTube (Dec 2026).** The channel (youtube.com/@ludovicguenet) is the proof of skill: a `#youtube` section after À propos (`.yt`, `.yt-player`, `.yt-disc`), a nav and footer link, a red-dot « Je forme les devs sur YouTube » link in `.hero-reassure`, a « ▶ Prof sur YouTube » sticker on the À propos app window, and the channel in JSON-LD `sameAs`. The player image is `images/youtube/rust-ep1.webp` (960×540, from the latest thumbnail): swap it when a new series starts. No subscriber or view counts on the page.
 
 **WhatsApp chat.** `.wa` widget fixed bottom right (the back-to-top button sits above it): ink launcher with a green glyph and a green badge, a teaser pill once per visit after 4 s, and a borderless panel with a soft shadow (green header with the mascot avatar, « Réponse sous 24 h », warm-grey body, greeting bubble, quick-reply chips, textarea, « Continuer sur WhatsApp » → `wa.me/33642498653?text=…`, link to the form). On mobile the panel is a bottom sheet. Any element with `data-wa-open` (and optional `data-wa-topic`) opens it. Escape / outside click close it.
 
