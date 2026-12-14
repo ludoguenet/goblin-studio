@@ -1,39 +1,111 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.goblin-studio.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/"/>
+  </url>
+  <url>
+    <loc>https://www.goblin-studio.com/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/"/>
   </url>
   <url>
     <loc>https://www.goblin-studio.com/developpeur-laravel/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/developpeur-laravel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/laravel-developer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/developpeur-laravel/"/>
+  </url>
+  <url>
+    <loc>https://www.goblin-studio.com/en/laravel-developer/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/developpeur-laravel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/laravel-developer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/developpeur-laravel/"/>
   </url>
   <url>
     <loc>https://www.goblin-studio.com/application-metier-sur-mesure/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/application-metier-sur-mesure/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/custom-business-software/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/application-metier-sur-mesure/"/>
+  </url>
+  <url>
+    <loc>https://www.goblin-studio.com/en/custom-business-software/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/application-metier-sur-mesure/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/custom-business-software/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/application-metier-sur-mesure/"/>
   </url>
   <url>
     <loc>https://www.goblin-studio.com/developpement-api/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/developpement-api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/api-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/developpement-api/"/>
+  </url>
+  <url>
+    <loc>https://www.goblin-studio.com/en/api-development/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/developpement-api/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/api-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/developpement-api/"/>
   </url>
   <url>
     <loc>https://www.goblin-studio.com/refonte-maintenance-application-web/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/refonte-maintenance-application-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/web-app-redesign-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/refonte-maintenance-application-web/"/>
+  </url>
+  <url>
+    <loc>https://www.goblin-studio.com/en/web-app-redesign-maintenance/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/refonte-maintenance-application-web/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/web-app-redesign-maintenance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/refonte-maintenance-application-web/"/>
   </url>
   <url>
     <loc>https://www.goblin-studio.com/developpeur-web-normandie/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/developpeur-web-normandie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/web-developer-normandy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/developpeur-web-normandie/"/>
+  </url>
+  <url>
+    <loc>https://www.goblin-studio.com/en/web-developer-normandy/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.goblin-studio.com/developpeur-web-normandie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.goblin-studio.com/en/web-developer-normandy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.goblin-studio.com/developpeur-web-normandie/"/>
   </url>
 </urlset>

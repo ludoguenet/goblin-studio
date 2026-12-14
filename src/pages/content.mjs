@@ -1,8 +1,8 @@
-// Content of the service pages. Edit here, then run `npm run build`.
+// Content of the French service pages (English: content.en.mjs). Edit here, then run `npm run build`.
 // Rules: "tu", no em dash in body copy, no invented figures, reviews or clients.
 // Portfolio projects were built in-house before Goblin Studio: the cases block says so.
 
-const IMG = {
+export const IMG = {
     ophtime: { img: '/images/portfolio/ophtime.webp', w: 1600, h: 875, url: 'ophtime.be/planning' },
     huggys: { img: '/images/portfolio/huggys.webp', w: 1600, h: 875, url: "huggys · back-office" },
     jecherche: { img: '/images/portfolio/jecherche.webp', w: 1600, h: 891, url: 'jecherche.be' },

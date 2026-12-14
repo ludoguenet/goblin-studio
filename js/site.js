@@ -1,4 +1,26 @@
-// Goblin Studio: shared page script (home + service pages)
+// Goblin Studio: shared page script (home + service pages, French and English)
+var LANG = document.documentElement.lang === 'en' ? 'en' : 'fr';
+var T = {
+    fr: {
+        menuOpen: 'Ouvrir le menu',
+        menuClose: 'Fermer le menu',
+        waDefault: "Bonjour Ludo, j'ai un projet et j'aimerais en parler.",
+        sending: 'Envoi en cours…',
+        sent: 'Message envoyé. Je te réponds sous 24 heures',
+        failed: "L'envoi a échoué. Réessaie ou écris-moi directement par email.",
+        send: 'Envoyer le message'
+    },
+    en: {
+        menuOpen: 'Open the menu',
+        menuClose: 'Close the menu',
+        waDefault: "Hi Ludo, I have a project I'd like to talk about.",
+        sending: 'Sending…',
+        sent: "Message sent. I'll get back to you within 24 hours",
+        failed: 'Sending failed. Try again or email me directly.',
+        send: 'Send message'
+    }
+}[LANG];
+
 var footerYear = document.getElementById('footer-year');
 if (footerYear) footerYear.textContent = new Date().getFullYear();
 
@@ -9,7 +31,7 @@ var mobileMenu = document.getElementById('mobile-menu');
 function setMenu(open) {
     mobileMenu.classList.toggle('open', open);
     menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    menuButton.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
     menuButton.classList.toggle('is-open', open);
 }
 
@@ -122,7 +144,7 @@ var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-redu
     });
     root.querySelector('[data-wa-form]').addEventListener('submit', function(e) {
         e.preventDefault();
-        var text = field.value.trim() || "Bonjour Ludo, j'ai un projet et j'aimerais en parler.";
+        var text = field.value.trim() || T.waDefault;
         window.open('https://wa.me/' + NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
     document.querySelectorAll('[data-wa-open]').forEach(function(btn) {
@@ -308,7 +330,7 @@ if (contactForm) contactForm.addEventListener('submit', function(e) {
     var status = document.getElementById('form-status');
 
     btn.disabled = true;
-    setBtnLabel(btn, 'Envoi en cours…');
+    setBtnLabel(btn, T.sending);
     status.className = 'mt-4 text-sm font-medium hidden';
 
     fetch(form.action, {
@@ -317,17 +339,17 @@ if (contactForm) contactForm.addEventListener('submit', function(e) {
         headers: { 'Accept': 'application/json' }
     }).then(function(response) {
         if (response.ok) {
-            status.textContent = 'Message envoyé. Je te réponds sous 24 heures';
+            status.textContent = T.sent;
             status.className = 'mt-4 text-sm font-medium text-ink';
             form.reset();
         } else {
             throw new Error('Form submission failed');
         }
     }).catch(function() {
-        status.textContent = "L'envoi a échoué. Réessaie ou écris-moi directement par email.";
+        status.textContent = T.failed;
         status.className = 'mt-4 text-sm font-medium text-red-700';
     }).finally(function() {
         btn.disabled = false;
-        setBtnLabel(btn, 'Envoyer le message');
+        setBtnLabel(btn, T.send);
     });
 });
