@@ -212,7 +212,7 @@ function hero(p, lang) {
                 <h1 class="page-title mt-6">${h.title}</h1>
                 <p class="lead mt-8 max-w-[520px]">${h.lead}</p>
                 <div class="hero-actions mt-10">
-                    ${btn(h.cta || t.cta, { wa: h.wa })}
+                    ${btn(h.cta || t.cta, { wa: h.wa, cls: 'btn-dark btn-raise' })}
                     <a href="${base}#projets" class="hero-link">${t.seeWork} ${ARROW.replace('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>', '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>')}</a>
                 </div>
                 <p class="hero-reassure mt-5"><span>${t.reassure[0]}</span><span>${t.reassure[1]}</span><a href="${base}#youtube" class="hero-reassure-yt">${t.reassure[2]}</a></p>

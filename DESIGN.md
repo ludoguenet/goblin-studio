@@ -224,16 +224,17 @@ Never repeat the same layout in two consecutive sections.
 - Right: `.btn.btn-dark.btn-sm` « Parlons de ton projet ».
 - Under 768px: a 48px ink square burger (two lines that cross into an ×) opens `.mobile-menu`, a paper panel below the bar with big numbered links (01–04) and the dark button. Esc and link clicks close it.
 
-### Buttons — `.btn` (fill sweep)
-- Solid block, 52px tall (42px for `.btn-sm`), 28px side padding, 1px border, 14px/500.
-- Markup: `<span class="btn-label">…</span><span class="btn-icon"><svg/></span>`.
-- **Hover/focus:** a fill (`::before`) sweeps in from the left (`scaleX` 0 → 1, 450ms) and the text turns ink. The label shifts right by 12px while the arrow slides in from the left of the label (opacity 0 → 1). Press: scale 0.98.
+### Buttons — `.btn` (three hover motions)
+- Pill, 52px tall (42px for `.btn-sm`), 14px/500. Press: scale 0.98. Hover and `:focus-visible` behave the same.
+- The arrow in `.btn-icon` is hidden in all three motions. Markup: `<span class="btn-label" data-label="…"><span>…</span></span><span class="btn-icon"><svg/></span>`. `data-label` must match the label.
 
-| Variant | Idle | Sweep fill |
-| --- | --- | --- |
-| `.btn-dark` | ink bg, paper text | goblin (paper inside `#contact`) |
-| `.btn-light` (on dark) | transparent, paper/50 border, paper text | paper |
+| Motion | Class | Where | Hover | Inspired by (Dribbble) |
+| --- | --- | --- | --- | --- |
+| Text lift | `.btn` (default) | Nav, mobile menu, YouTube, WhatsApp, outline | Label blurs out upward, its twin rises from below, background turns goblin | Eduard Bodak, shot 25567767 |
+| Raise | `+ .btn-raise` | Main CTA: home hero, service page heroes, « Parlons-en » | The ink face lifts 7px and shows a goblin layer under it; press pushes it back down | Liza Ivanova, shot 22637471 |
+| Glow | `+ .btn-glow` | Offers, contact form submit | Goblin opens from the pointer and a pale light follows it (`--mx` / `--my`, set in `site.js`); centred on keyboard focus | Karen Abbasi, shot 26530997 |
 
+- Colours: `.btn-dark` (ink, goblin fill), `.btn-outline` (transparent, ink border), `.btn-light` on dark (transparent, paper fill).
 - The submit button's label is changed through `setBtnLabel()` so the structure survives « Envoi en cours… ».
 - Max **one primary + one secondary** action per block.
 

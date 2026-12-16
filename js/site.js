@@ -315,6 +315,17 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     });
 }
 
+// Glow buttons: the light follows the pointer
+document.querySelectorAll('.btn-glow').forEach(function(btn) {
+    function track(e) {
+        var r = btn.getBoundingClientRect();
+        btn.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        btn.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+    btn.addEventListener('pointerenter', track);
+    btn.addEventListener('pointermove', track);
+});
+
 function setBtnLabel(btn, text) {
     var label = btn.querySelector('.btn-label');
     label.setAttribute('data-label', text);

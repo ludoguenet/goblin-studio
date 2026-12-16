@@ -461,7 +461,10 @@ body {
     }
 
     /* ------------------------------------------------------------ */
-    /* Buttons: pills with a fill sweep                             */
+    /* Buttons: pills, three hover motions                          */
+    /*   .btn        text lift: the label blurs up, its twin follows */
+    /*   .btn-raise  the face lifts off a green layer                */
+    /*   .btn-glow   green opens from the pointer, a light follows   */
     /* ------------------------------------------------------------ */
     .btn {
         --btn-bg: var(--color-ink);
@@ -469,12 +472,13 @@ body {
         --btn-border: var(--color-ink);
         --btn-fill: var(--color-goblin);
         --btn-fill-fg: var(--color-ink);
+        --btn-h: 52px;
         position: relative;
         isolation: isolate;
         overflow: hidden;
         display: inline-flex;
         align-items: center;
-        height: 52px;
+        height: var(--btn-h);
         padding: 0 28px;
         border-radius: 999px;
         border: 1px solid var(--btn-border);
@@ -485,61 +489,7 @@ body {
         font-weight: 500;
         white-space: nowrap;
         cursor: pointer;
-        transition: color 350ms var(--ease-out), border-color 350ms var(--ease-out);
-    }
-
-    .btn::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: var(--btn-fill);
-        transform: scaleX(0);
-        transform-origin: left center;
-        transition: transform 450ms var(--ease-out);
-    }
-
-    .btn:hover::before,
-    .btn:focus-visible::before {
-        transform: scaleX(1);
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-        color: var(--btn-fill-fg);
-    }
-
-    .btn-label {
-        display: block;
-        transition: transform 450ms var(--ease-out);
-    }
-
-    .btn-icon {
-        position: absolute;
-        left: 18px;
-        top: 50%;
-        width: 16px;
-        height: 16px;
-        margin-top: -8px;
-        opacity: 0;
-        transform: translateX(-28px);
-        transition: transform 450ms var(--ease-out), opacity 250ms var(--ease-out);
-    }
-
-    .btn-icon svg {
-        width: 16px;
-        height: 16px;
-    }
-
-    .btn:hover .btn-label,
-    .btn:focus-visible .btn-label {
-        transform: translateX(12px);
-    }
-
-    .btn:hover .btn-icon,
-    .btn:focus-visible .btn-icon {
-        opacity: 1;
-        transform: translateX(0);
+        transition: color 300ms var(--ease-out), background-color 300ms var(--ease-out), border-color 300ms var(--ease-out), transform 150ms var(--ease-out);
     }
 
     .btn:active {
@@ -547,17 +497,110 @@ body {
     }
 
     .btn-sm {
-        height: 42px;
+        --btn-h: 42px;
         padding: 0 22px;
     }
 
-    .btn-sm .btn-icon {
-        left: 14px;
+    .btn-label {
+        position: relative;
+        display: block;
     }
 
-    .btn-sm:hover .btn-label,
-    .btn-sm:focus-visible .btn-label {
-        transform: translateX(10px);
+    .btn-icon {
+        display: none;
+    }
+
+    /* 1. Text lift */
+    .btn:not(.btn-raise, .btn-glow):is(:hover, :focus-visible) {
+        background: var(--btn-fill);
+        color: var(--btn-fill-fg);
+    }
+
+    .btn:not(.btn-raise, .btn-glow) .btn-label > span,
+    .btn:not(.btn-raise, .btn-glow) .btn-label::after {
+        display: block;
+        transition: transform 450ms var(--ease-out), opacity 300ms var(--ease-out), filter 450ms var(--ease-out);
+    }
+
+    .btn:not(.btn-raise, .btn-glow) .btn-label::after {
+        content: attr(data-label);
+        content: attr(data-label) / '';
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(130%);
+    }
+
+    .btn:not(.btn-raise, .btn-glow):is(:hover, :focus-visible) .btn-label > span {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(-130%);
+    }
+
+    .btn:not(.btn-raise, .btn-glow):is(:hover, :focus-visible) .btn-label::after {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+
+    /* 2. Raise: the face lifts and shows the green layer under it */
+    .btn-raise {
+        overflow: visible;
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    .btn-raise::before {
+        content: '';
+        position: absolute;
+        inset: 1px;
+        z-index: -1;
+        border-radius: 999px;
+        background: var(--btn-fill);
+    }
+
+    .btn-raise .btn-label {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 29px;
+        border-radius: 999px;
+        background: var(--btn-bg);
+        transition: transform 350ms var(--ease-out);
+    }
+
+    .btn-raise:is(:hover, :focus-visible) .btn-label {
+        transform: translateY(-7px);
+    }
+
+    .btn-raise:active {
+        transform: none;
+    }
+
+    .btn-raise:active .btn-label {
+        transform: translateY(-1px);
+        transition-duration: 120ms;
+    }
+
+    /* 3. Glow: green opens from the pointer, a light follows it (--mx / --my set in site.js) */
+    .btn-glow::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        z-index: -1;
+        background: radial-gradient(circle 80px at var(--mx, 50%) var(--my, 50%), #e2ffd0, var(--btn-fill));
+        clip-path: circle(0 at var(--mx, 50%) var(--my, 50%));
+        transition: clip-path 550ms var(--ease-out);
+    }
+
+    .btn-glow:is(:hover, :focus-visible)::before {
+        clip-path: circle(320px at var(--mx, 50%) var(--my, 50%));
+    }
+
+    .btn-glow:is(:hover, :focus-visible) {
+        color: var(--btn-fill-fg);
     }
 
     .btn-light {
@@ -570,10 +613,6 @@ body {
 
     .btn-light:hover {
         --btn-border: var(--color-paper);
-    }
-
-    #contact .btn-dark {
-        --btn-fill: var(--color-goblin);
     }
 
     .btn:disabled {
