@@ -10,6 +10,41 @@
 // in body copy, no invented figures, reviews or clients. YouTube videos are in French: say so.
 
 export const replacements = [
+    // Before / after comparator
+    [`<span class="eyebrow">Avant / après</span>`, `<span class="eyebrow">Before / after</span>`],
+    [`Ton tableur, <span class="serif-accent">en mieux.</span>`, `Your spreadsheet, <span class="serif-accent">but better.</span>`],
+    [`Des doublons, des dates dans tous les sens, un fichier que personne n'ose toucher. J'en fais un outil clair, que toute ton équipe utilise sans se marcher dessus.`, `Duplicates, dates in every format, a file nobody dares to touch. I turn it into a clear tool your whole team can use without stepping on each other's toes.`],
+    [`Bonjour Ludo, j'aimerais remplacer un tableur par un vrai outil :`, `Hi Ludo, I'd like to replace a spreadsheet with a real tool:`],
+    [`Remplacer mon tableur`, `Replace my spreadsheet`],
+    [`<strong>Interventions</strong><span class="cmp-add">Ajouter</span>`, `<strong>Jobs</strong><span class="cmp-add">Add</span>`],
+    [`<span>Date</span><span>Équipe</span><span>Statut</span>`, `<span>Date</span><span>Team</span><span>Status</span>`],
+    [`<span>12 mars</span>`, `<span>Mar 12</span>`],
+    [`<span>13 mars</span>`, `<span>Mar 13</span>`],
+    [`<span>14 mars</span>`, `<span>Mar 14</span>`],
+    [`<span>15 mars</span>`, `<span>Mar 15</span>`],
+    [`cmp-ok">Confirmé<`, `cmp-ok">Confirmed<`],
+    [`cmp-wip">En cours<`, `cmp-wip">In progress<`],
+    [`cmp-done">Terminé<`, `cmp-done">Done<`],
+    [`</i>Léa</span>`, `</i>Lea</span>`],
+    [`<b>Mme Martin</b>`, `<b>Ms. Martin</b>`],
+    [`<b>Garage Leroy</b>`, `<b>Leroy's Garage</b>`],
+    [`<b>Boulangerie Petit</b>`, `<b>Petit Bakery</b>`],
+    [`<b>M. Roux</b>`, `<b>Mr. Roux</b>`],
+    [`<b>SCI Les Tilleuls</b>`, `<b>Linden Properties</b>`],
+    [`Rappel envoyé à Mme Martin`, `Reminder sent to Ms. Martin`],
+    [`<span>Mme Martin</span>`, `<span>Ms. Martin</span>`],
+    [`<span>GARAGE LEROY</span><span>mardi</span><span>Paul/Léa</span><span>en cours</span>`, `<span>LEROY GARAGE</span><span>Tuesday</span><span>Paul/Lea</span><span>in progress</span>`],
+    [`<span>boulang. Petit</span>`, `<span>petit bakery</span>`],
+    [`fait ??`, `done ??`],
+    [`<span>M. Roux</span>`, `<span>Mr. Roux</span>`],
+    [`#VALEUR`, `#VALUE`],
+    [`<span>sci tilleuls</span>`, `<span>linden prop.</span>`],
+    [`<span>léa</span><span>voir mail</span>`, `<span>lea</span><span>see email</span>`],
+    [`MARTIN (doublon)`, `MARTIN (duplicate)`],
+    [`Comparer le tableur et l'outil`, `Compare the spreadsheet and the tool`],
+    [`cmp-st-1" aria-hidden="true">Avant<`, `cmp-st-1" aria-hidden="true">Before<`],
+    [`cmp-st-2" aria-hidden="true">Après<`, `cmp-st-2" aria-hidden="true">After<`],
+    [`Exemple illustratif. Fais glisser la poignée pour comparer.`, `Illustrative example. Drag the handle to compare.`],
     // ---------------------------------------------------------------- <head>
     [`<html lang="fr">`, `<html lang="en">`],
     [`<title>Goblin Studio — Développeur web Laravel sur mesure en Normandie</title>`, `<title>Goblin Studio — Laravel developer for custom web apps and business software</title>`],
@@ -123,7 +158,7 @@ export const replacements = [
                     <p>Amélioration de l'existant, performances, maintenance et évolution de tes applications.</p>`, `<h3>Redesign</h3>
                     <p>Improving what you have: performance, maintenance and new features for your apps.</p>`],
     [`<h3>Automatisation</h3>
-                    <p>Moins de tâches répétitives : tes outils connectés, tes process simplifiés.</p>`, `<h3>Automation</h3>
+                    <p>Moins de tâches répétitives&nbsp;: tes outils connectés, tes process simplifiés.</p>`, `<h3>Automation</h3>
                     <p>Fewer repetitive tasks: your tools connected, your processes simplified.</p>`],
     [`Pas de template recyclé : ton outil est écrit pour toi, et tu sais toujours à qui tu parles.`, `No recycled templates: your tool is written for you, and you always know who you're talking to.`],
     [`<span class="chips-label">En détail</span>`, `<span class="chips-label">In detail</span>`],

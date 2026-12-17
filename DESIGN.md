@@ -30,6 +30,7 @@ Header        white, plain text links (blurred on scroll)
 Hero          white: badge + title + lead + button & "Voir les projets" link + 3 facts (24 h · FR · BE · Laravel) / mascot in front of a big green sun (circle), an ink sparkle top right, a small sun sparkle left, a blush dot bottom right
 Métiers       white: small title + full-bleed blob row sitting on the next panel's top edge
 Expertises    mist panel: four compact white cards (round green icon)
+Avant / après white: text + WhatsApp button left, drag comparator right (messy spreadsheet → clean tool)
 Projets       white: carousel, frames in green / mist / sun
 À propos      ink panel: title, facts, then the app window cut by the panel bottom (+ stickers, sun disc)
 YouTube       white: « Je code pour toi, je l'enseigne aux devs. » + green-dot list + « Voir la chaîne » / « S'abonner » / thumbnail player (green disc, sun + blush stickers, « Prof pour les devs » float card, play button on hover)
@@ -42,6 +43,12 @@ Footer        ink: links, socials, giant white "Goblin" wordmark, legal line und
 Motion stays subtle and is disabled under `prefers-reduced-motion` (stickers stop floating).
 
 **Marketing blocks (Dec 2026, minimal, after William Eerhard's « Apply. » shot).** Soft and borderless: white or mist surfaces, 24–28px radius, soft shadows, flat colour dots and discs, never ink borders, offset shadows or hatching. `.hero-reassure` (two green check circles under the hero buttons), `.marquee` (light band between hairlines, grey project names and sectors, small green sparkles, edge fade, paused on hover), `.offers` / `.offer` (two white cards with a soft shadow in Expertises: warm-grey visual with a blush or sun disc and a borderless app window, list with line separators and round dots, CTA that opens WhatsApp), `.chips` (mist « Par secteur » pills under Projets, each opens WhatsApp prefilled), `.bento` (« Pourquoi moi »: big green tile + mist / pale sun `#fff4c7` / pale blush `#ffe6f1` tiles), `.cta-band` (plain green panel, huge title, WhatsApp + form buttons) before Contact, which is now `panel-mist`. No reviews and no prices on the page.
+
+**Before / after comparator (Dec 2026, after ThinkUI and Impeccable).** `#avant-apres`, between Expertises and Projets. `.cmp[data-compare]` stacks two HTML views on the same 60px row pitch, so each messy row turns into its clean version under the line: `.cmp-before` (spreadsheet, DM Mono, pale blush error cells) is clipped at `--cut` over `.cmp-after` (tool, white rows, status pills). The control is a native `<input type="range">` covering the view, so mouse, touch and arrow keys all work. It sweeps from 92% to 50% once when first seen, never under reduced motion. The data is fictional and must stay labelled « Exemple illustratif ». Under 640px the team column is hidden.
+
+**Title breaks and shapes (Dec 2026).** The `.serif-accent` inside a `.section-title` is inline-block, so the serif phrase moves to the next line in one piece. In the shapes row, light screenshots are multiplied over a goblin / mist / sun / blush tint, because white screenshots lost their shape on the white page. The four feature cards share the 1160px width of the offers above them.
+
+**Chips on phones (≤640px).** The `.chips-label` takes its own line. Page links (`.chips-links`, « En détail ») become one white list card: 52px rows, hairlines, arrow on the right. Never let centred pills wrap on a phone.
 
 **YouTube (Dec 2026).** The channel (youtube.com/@ludovicguenet) is the proof of skill: a `#youtube` section after À propos (`.yt`, `.yt-player`, `.yt-disc`), a nav and footer link, a red-dot « Je forme les devs sur YouTube » link in `.hero-reassure`, a « ▶ Prof sur YouTube » sticker on the À propos app window, and the channel in JSON-LD `sameAs`. The player image is `images/youtube/rust-ep1.webp` (960×540, from the latest thumbnail): swap it when a new series starts. No subscriber or view counts on the page.
 

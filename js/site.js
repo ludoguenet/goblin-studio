@@ -83,7 +83,7 @@ var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-redu
                 if (!nav.matches(':hover')) moveTo(current);
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        ['projets', 'services', 'about', 'methode', 'faq', 'contact'].forEach(function(id) {
+        ['projets', 'services', 'about', 'youtube', 'methode', 'faq', 'contact'].forEach(function(id) {
             var el = document.getElementById(id);
             if (el) spy.observe(el);
         });
@@ -268,6 +268,24 @@ document.querySelectorAll('[data-carousel]').forEach(function(root) {
     track.addEventListener('dragstart', function(e) { e.preventDefault(); });
 
     update();
+});
+
+// Before / after comparator: a range input drives the cut; it opens once when first seen
+document.querySelectorAll('[data-compare]').forEach(function(root) {
+    var range = root.querySelector('.cmp-range');
+    range.addEventListener('input', function() {
+        root.classList.remove('is-waiting');
+        root.classList.add('is-touched');
+        root.style.setProperty('--cut', range.value + '%');
+    });
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+    root.classList.add('is-waiting');
+    var seen = new IntersectionObserver(function(entries) {
+        if (!entries[0].isIntersecting) return;
+        root.classList.remove('is-waiting');
+        seen.disconnect();
+    }, { threshold: 0.5 });
+    seen.observe(root);
 });
 
 // Back to top: appears after the hero, ring shows reading progress
