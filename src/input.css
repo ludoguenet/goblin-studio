@@ -2436,6 +2436,75 @@ body {
 }
 html.js .fade-up:not(.is-visible) .section-title .serif-accent::after { clip-path: inset(0 100% 0 0); }
 
+/* WhatsApp panel, first open: "typing…" dots, then the greeting and chips pop in */
+.wa-typing {
+    align-self: flex-start;
+    display: flex;
+    gap: 4px;
+    padding: 13px 14px;
+    border-radius: 4px 16px 16px 16px;
+    background: var(--color-card);
+    box-shadow: 0 1px 2px rgb(23 24 21 / 0.06);
+}
+.wa-typing i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-grayish);
+    animation: wa-dot 1s ease-in-out infinite;
+}
+.wa-typing i:nth-child(2) { animation-delay: 150ms; }
+.wa-typing i:nth-child(3) { animation-delay: 300ms; }
+@keyframes wa-dot {
+    0%, 60%, 100% { translate: 0 0; opacity: 0.35; }
+    30% { translate: 0 -4px; opacity: 1; }
+}
+.wa.is-typing .wa-bubble,
+.wa.is-typing .wa-chips { display: none; }
+.wa.is-typed .wa-bubble { animation: wa-in 320ms var(--ease-out) both; }
+.wa.is-typed .wa-chips { animation: wa-in 320ms var(--ease-out) 120ms both; }
+@keyframes wa-in { from { opacity: 0; translate: 0 6px; } }
+
+/* Contact form button: spinner while sending, green check once sent */
+.btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    opacity: 0;
+    pointer-events: none;
+}
+.btn :is(.btn-label, .btn-icon) { transition: opacity 200ms var(--ease-out); }
+.btn:is(.is-sending, .is-sent) :is(.btn-label, .btn-icon) { opacity: 0; }
+.btn.is-sending:disabled { opacity: 1; cursor: progress; }
+.btn.is-sending::after {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgb(245 245 240 / 0.25);
+    border-top-color: var(--color-goblin);
+    opacity: 1;
+    animation: btn-spin 700ms linear infinite;
+}
+.btn.is-sent {
+    background: var(--color-goblin);
+    border-color: var(--color-goblin);
+    color: var(--color-ink);
+    transition: background-color 300ms var(--ease-out), border-color 300ms var(--ease-out);
+}
+.btn.is-sent::after {
+    width: 22px;
+    height: 22px;
+    opacity: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171815' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    animation: btn-check 450ms var(--ease-out) both;
+}
+@keyframes btn-spin { to { rotate: 1turn; } }
+@keyframes btn-check {
+    from { clip-path: inset(0 100% 0 0); scale: 0.6; }
+    to { clip-path: inset(0 0 0 0); scale: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

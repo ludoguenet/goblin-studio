@@ -114,8 +114,28 @@ var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-redu
     var toggle = root.querySelector('[data-wa-toggle]');
     var teaser = root.querySelector('[data-wa-teaser]');
     var field = root.querySelector('#wa-message');
+    var typed = false;
+    // First open on this page: show "typing…" dots, then the greeting and chips
+    function typeGreeting() {
+        if (typed) return;
+        typed = true;
+        if (prefersReducedMotion) return;
+        var body = root.querySelector('.wa-body');
+        var dots = document.createElement('p');
+        dots.className = 'wa-typing';
+        dots.setAttribute('aria-hidden', 'true');
+        dots.innerHTML = '<i></i><i></i><i></i>';
+        body.insertBefore(dots, body.firstChild);
+        root.classList.add('is-typing');
+        setTimeout(function() {
+            dots.remove();
+            root.classList.remove('is-typing');
+            root.classList.add('is-typed');
+        }, 900);
+    }
     function open(topic) {
         if (topic && !field.value.trim()) field.value = topic + ' ';
+        typeGreeting();
         panel.hidden = false;
         void panel.offsetHeight; // reflow so the pop-in transition runs
         root.classList.add('is-open');
@@ -359,6 +379,9 @@ if (contactForm) contactForm.addEventListener('submit', function(e) {
     var status = document.getElementById('form-status');
 
     btn.disabled = true;
+    btn.classList.remove('is-sent');
+    btn.classList.add('is-sending');
+    btn.setAttribute('aria-label', T.sending);
     setBtnLabel(btn, T.sending);
     status.className = 'mt-4 text-sm font-medium hidden';
 
@@ -371,6 +394,8 @@ if (contactForm) contactForm.addEventListener('submit', function(e) {
             status.textContent = T.sent;
             status.className = 'mt-4 text-sm font-medium text-ink';
             form.reset();
+            btn.classList.add('is-sent');
+            setTimeout(function() { btn.classList.remove('is-sent'); }, 2600);
         } else {
             throw new Error('Form submission failed');
         }
@@ -379,6 +404,8 @@ if (contactForm) contactForm.addEventListener('submit', function(e) {
         status.className = 'mt-4 text-sm font-medium text-red-700';
     }).finally(function() {
         btn.disabled = false;
+        btn.classList.remove('is-sending');
+        btn.removeAttribute('aria-label');
         setBtnLabel(btn, T.send);
     });
 });
