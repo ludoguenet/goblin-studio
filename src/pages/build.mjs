@@ -114,9 +114,9 @@ const CHROME = { fr: chromeOf(homeFr, 'fr'), en: chromeOf(homeEn, 'en') };
 const UI = {
     fr: {
         locale: 'fr_FR', altLocale: 'en_US',
-        card: 'social-card.png?v=7', cardAlt: 'Goblin Studio — Tes idées. Du code propre. Des apps qui tournent.',
+        card: 'social-card.png?v=8', cardAlt: 'Goblin Studio — Tes idées. Du code propre. Des apps qui tournent.',
         home: 'Accueil', crumbs: "Fil d'Ariane",
-        available: 'Disponible pour de nouveaux projets', cta: 'Parlons de ton projet', seeWork: 'Voir les projets',
+        available: 'Disponible dès maintenant', cta: 'Parlons de ton projet', seeWork: 'Voir les projets',
         reassure: ['Premier échange gratuit', 'Réponse sous 24 h', 'Je forme les devs sur YouTube'],
         examples: 'Exemples', casesNote: '* Projets réalisés en entreprise avant la création de Goblin Studio.',
         method: 'La méthode', methodTitle: 'Quatre étapes, <span class="serif-accent">sans surprise.</span>',
@@ -140,9 +140,9 @@ const UI = {
     },
     en: {
         locale: 'en_US', altLocale: 'fr_FR',
-        card: 'social-card-en.png?v=1', cardAlt: 'Goblin Studio — Your ideas. Clean code. Apps that run.',
+        card: 'social-card-en.png?v=2', cardAlt: 'Goblin Studio — Your ideas. Clean code. Apps that run.',
         home: 'Home', crumbs: 'Breadcrumb',
-        available: 'Available for new projects', cta: 'Start a project', seeWork: 'See the work',
+        available: 'Available now', cta: 'Start a project', seeWork: 'See the work',
         reassure: ['Free first call', 'Reply within 24 h', 'I teach developers on YouTube'],
         examples: 'Examples', casesNote: '* Projects built in-house at previous companies, before Goblin Studio.',
         method: 'The process', methodTitle: 'Four steps, <span class="serif-accent">no surprises.</span>',

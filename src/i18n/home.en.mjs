@@ -78,7 +78,7 @@ export const replacements = [
     <meta property="og:locale:alternate" content="fr_FR">`],
     [`content="Goblin Studio — Développement web sur mesure"`, `content="Goblin Studio — Custom web development"`],
     [`content="Applications web sur mesure, outils métier et API en PHP / Laravel. Tes idées, du code propre, des apps qui tournent."`, `content="Custom web apps, business software and APIs in PHP / Laravel. Your ideas, clean code, apps that run."`],
-    [`images/social-card.png?v=7`, `images/social-card-en.png?v=1`],
+    [`images/social-card.png?v=8`, `images/social-card-en.png?v=2`],
     [`content="Goblin Studio — Tes idées. Du code propre. Des apps qui tournent."`, `content="Goblin Studio — Your ideas. Clean code. Apps that run."`],
     [`<meta property="og:url" content="https://www.goblin-studio.com/">`, `<meta property="og:url" content="https://www.goblin-studio.com/en/">`],
 
@@ -129,7 +129,7 @@ export const replacements = [
     [`Parlons de ton projet`, `Start a project`],
 
     // ---------------------------------------------------------------- hero
-    [`Disponible pour de nouveaux projets`, `Available for new projects`],
+    [`Disponible dès maintenant`, `Available now`],
     [`<span class="sr-only">Goblin Studio, développeur web sur mesure en Normandie (PHP / Laravel) : </span>`, `<span class="sr-only">Goblin Studio, custom web development from Normandy, France (PHP / Laravel): </span>`],
     [`style="--d:0">Tes idées.</span>`, `style="--d:0">Your ideas.</span>`],
     [`style="--d:1">Du code propre.</span>`, `style="--d:1">Clean code.</span>`],
