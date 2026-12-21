@@ -438,8 +438,12 @@
             </div>
 
             <div class="fade-up">
+                <div class="cmp-tabs" role="tablist" aria-label="Pick an example">
+                    <button type="button" role="tab" aria-selected="true" data-cmp-tab="planning">Schedule</button>
+                    <button type="button" role="tab" aria-selected="false" data-cmp-tab="devis">Quotes</button>
+                </div>
                 <div class="cmp" data-compare>
-                    <div class="cmp-view cmp-after" aria-hidden="true">
+                    <div class="cmp-view cmp-after" aria-hidden="true" data-cmp-set="planning">
                         <div class="cmp-head"><strong>Jobs</strong><span class="cmp-add">Add</span></div>
                         <div class="cmp-row cmp-cols"><span>Client</span><span>Date</span><span>Team</span><span>Status</span></div>
                         <div class="cmp-row"><b>Ms. Martin</b><span>Mar 12</span><span class="cmp-who"><i>P</i>Paul</span><span><em class="cmp-tag cmp-ok">Confirmed</em></span></div>
@@ -449,7 +453,7 @@
                         <div class="cmp-row"><b>Linden Properties</b><span>Mar 15</span><span class="cmp-who"><i>L</i>Lea</span><span><em class="cmp-tag cmp-ok">Confirmed</em></span></div>
                         <div class="cmp-foot"><i></i>Reminder sent to Ms. Martin</div>
                     </div>
-                    <div class="cmp-view cmp-before" aria-hidden="true">
+                    <div class="cmp-view cmp-before" aria-hidden="true" data-cmp-set="planning">
                         <div class="cmp-head">planning_v7_FINAL(2).xlsx</div>
                         <div class="cmp-row cmp-cols"><span>A</span><span>B</span><span>C</span><span>D</span></div>
                         <div class="cmp-row"><span>Ms. Martin</span><span>12/03</span><span>paul</span><span>ok ?</span></div>
@@ -458,6 +462,26 @@
                         <div class="cmp-row"><span>Mr. Roux</span><span class="cmp-err">#VALUE</span><span>Paul</span><span></span></div>
                         <div class="cmp-row"><span>linden prop.</span><span>Mar 15</span><span>lea</span><span>see email</span></div>
                         <div class="cmp-row"><span>MARTIN (duplicate)</span><span>12/3</span><span></span><span></span></div>
+                    </div>
+                    <div class="cmp-view cmp-after" aria-hidden="true" data-cmp-set="devis" hidden>
+                        <div class="cmp-head"><strong>Quotes</strong><span class="cmp-add">New quote</span></div>
+                        <div class="cmp-row cmp-cols"><span>Client</span><span>Amount</span><span>Sent on</span><span>Status</span></div>
+                        <div class="cmp-row"><b>Ms. Martin</b><span>€1,250</span><span>Mar 12</span><span><em class="cmp-tag cmp-wip">Follow up</em></span></div>
+                        <div class="cmp-row"><b>Leroy's Garage</b><span>€2,180</span><span>Mar 13</span><span><em class="cmp-tag cmp-ok">Signed</em></span></div>
+                        <div class="cmp-row"><b>Petit Bakery</b><span>€980</span><span>Mar 14</span><span><em class="cmp-tag cmp-done">Invoiced</em></span></div>
+                        <div class="cmp-row"><b>Mr. Roux</b><span>€1,200</span><span>Mar 14</span><span><em class="cmp-tag cmp-ok">Signed</em></span></div>
+                        <div class="cmp-row"><b>Linden Properties</b><span>€3,400</span><span>Mar 15</span><span><em class="cmp-tag cmp-wip">Follow up</em></span></div>
+                        <div class="cmp-foot"><i></i>Follow-up sent to Ms. Martin</div>
+                    </div>
+                    <div class="cmp-view cmp-before" aria-hidden="true" data-cmp-set="devis" hidden>
+                        <div class="cmp-head">devis_2026_DEF_v3.xlsx</div>
+                        <div class="cmp-row cmp-cols"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+                        <div class="cmp-row"><span>Ms. Martin</span><span>1250</span><span>12/03</span><span>sent ?</span></div>
+                        <div class="cmp-row"><span>LEROY GARAGE</span><span class="cmp-err">#REF!</span><span>Tuesday</span><span>signed</span></div>
+                        <div class="cmp-row"><span>petit bakery</span><span>980 excl. tax ?</span><span>14-03</span><span class="cmp-err">invoiced ??</span></div>
+                        <div class="cmp-row"><span>Mr. Roux</span><span>1 200</span><span class="cmp-err">?</span><span>signed</span></div>
+                        <div class="cmp-row"><span>linden prop.</span><span>3400€</span><span>Mar 15</span><span>see email</span></div>
+                        <div class="cmp-row"><span>ROUX (duplicate)</span><span>1200</span><span></span><span></span></div>
                     </div>
                     <span class="cmp-line" aria-hidden="true"><span class="cmp-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></svg></span></span>
                     <input type="range" class="cmp-range" min="0" max="100" value="50" aria-label="Compare the spreadsheet and the tool">
@@ -487,7 +511,7 @@
             </div>
 
             <div class="carousel fade-up" data-carousel>
-                <div class="car-cursor" aria-hidden="true"><span>Drag</span></div>
+                <div class="car-cursor" aria-hidden="true"><span><span class="cc-drag">Drag</span><span class="cc-view">Visit site ↗</span></span></div>
                 <div class="car-track" tabindex="0" role="region" aria-label="Projects, scroll horizontally">
                         <article class="car-slide project" aria-roledescription="slide" aria-label="1 of 6">
                             <a href="https://jecherche.be" target="_blank" rel="noopener noreferrer" class="block">

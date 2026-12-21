@@ -254,6 +254,7 @@ document.querySelectorAll('[data-carousel]').forEach(function(root) {
         track.addEventListener('pointerenter', function() { cursor.classList.add('is-on'); });
         track.addEventListener('pointerleave', function() { cursor.classList.remove('is-on'); });
         track.addEventListener('pointermove', function(e) {
+            cursor.classList.toggle('is-link', !!e.target.closest('a'));
             var r = root.getBoundingClientRect();
             cursor.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)';
         });
@@ -287,12 +288,44 @@ document.querySelectorAll('[data-carousel]').forEach(function(root) {
     }, true);
     track.addEventListener('dragstart', function(e) { e.preventDefault(); });
 
+    // « Livré » stamp: lands once on each project as it comes into view
+    if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        var stamp = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                var slide = entry.target;
+                setTimeout(function() { slide.classList.add('is-in'); }, 250);
+                stamp.unobserve(slide);
+            });
+        }, { threshold: 0.6 });
+        slides.forEach(function(slide) { stamp.observe(slide); });
+    } else {
+        slides.forEach(function(slide) { slide.classList.add('is-in'); });
+    }
+
     update();
 });
 
 // Before / after comparator: a range input drives the cut; it opens once when first seen
 document.querySelectorAll('[data-compare]').forEach(function(root) {
     var range = root.querySelector('.cmp-range');
+    var tabs = root.parentElement.querySelectorAll('[data-cmp-tab]');
+    tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+            var set = tab.getAttribute('data-cmp-tab');
+            tabs.forEach(function(t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+            root.querySelectorAll('[data-cmp-set]').forEach(function(view) {
+                view.hidden = view.getAttribute('data-cmp-set') !== set;
+            });
+            // Replay the sweep so the new example shows its "after" side
+            range.value = 50;
+            root.classList.remove('is-touched');
+            root.style.removeProperty('--cut');
+            if (prefersReducedMotion) return;
+            root.classList.add('is-waiting');
+            requestAnimationFrame(function() { requestAnimationFrame(function() { root.classList.remove('is-waiting'); }); });
+        });
+    });
     range.addEventListener('input', function() {
         root.classList.remove('is-waiting');
         root.classList.add('is-touched');
@@ -409,3 +442,61 @@ if (contactForm) contactForm.addEventListener('submit', function(e) {
         setBtnLabel(btn, T.send);
     });
 });
+
+// Hero mascot: leans a little toward the cursor, hops when clicked
+(function() {
+    var mascot = document.querySelector('.hero-mascot');
+    if (!mascot || prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+    var hero = mascot.closest('.hero') || document.body;
+    var frame = 0;
+    hero.addEventListener('pointermove', function(e) {
+        if (frame) return;
+        frame = requestAnimationFrame(function() {
+            frame = 0;
+            var r = mascot.getBoundingClientRect();
+            var dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+            dx = Math.max(-1, Math.min(1, dx * 2));
+            mascot.style.setProperty('--mx', (dx * 10).toFixed(1) + 'px');
+            mascot.style.setProperty('--mr', (dx * 3).toFixed(2) + 'deg');
+        });
+    });
+    hero.addEventListener('pointerleave', function() {
+        mascot.style.setProperty('--mx', '0px');
+        mascot.style.setProperty('--mr', '0deg');
+    });
+    mascot.addEventListener('click', function() {
+        mascot.classList.remove('is-hop');
+        void mascot.offsetWidth;
+        mascot.classList.add('is-hop');
+    });
+})();
+
+// Highlight behind wrapped serif phrases: fit it to the last line only
+(function() {
+    var accents = document.querySelectorAll('.section-title .serif-accent');
+    if (!accents.length || !document.createRange) return;
+    function fit() {
+        accents.forEach(function(el) {
+            var range = document.createRange();
+            range.selectNodeContents(el);
+            var rects = Array.prototype.filter.call(range.getClientRects(), function(r) { return r.width > 0; });
+            if (!rects.length) return;
+            var box = el.getBoundingClientRect();
+            var lastTop = rects[rects.length - 1].top;
+            var left = Infinity, right = -Infinity;
+            rects.forEach(function(r) {
+                if (Math.abs(r.top - lastTop) > 4) return;
+                left = Math.min(left, r.left);
+                right = Math.max(right, r.right);
+            });
+            var wrapped = rects.some(function(r) { return Math.abs(r.top - lastTop) > 4; });
+            el.classList.toggle('ul-fit', wrapped);
+            if (!wrapped) return;
+            el.style.setProperty('--ul-l', (left - box.left) + 'px');
+            el.style.setProperty('--ul-w', (right - left) + 'px');
+        });
+    }
+    var timer;
+    window.addEventListener('resize', function() { clearTimeout(timer); timer = setTimeout(fit, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); else fit();
+})();
