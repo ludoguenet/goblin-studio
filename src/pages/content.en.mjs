@@ -34,13 +34,11 @@ export const pagesEn = [
             wa: 'Hi Ludo, I have a Laravel project:',
             ...IMG.jecherche,
             alt: 'Screenshot of JeCherche, a platform built with Laravel',
-            stickers: [{ text: 'PHP · Laravel', cls: 'sticker-sun', r: '-6deg' }, { text: 'Handmade', cls: 'sticker-goblin', r: '5deg' }],
         },
         sections: [
             {
                 type: 'features',
-                eyebrow: 'What I build',
-                title: 'Laravel, <span class="serif-accent">for your whole project.</span>',
+                title: 'Laravel, for your whole project.',
                 lead: 'One codebase for your app, your back office and your API: simpler to grow, simpler to maintain.',
                 items: [
                     { icon: 'app', title: 'Web apps', text: 'Platforms, customer portals, internal tools: designed for your users, not for a template.' },
@@ -51,8 +49,7 @@ export const pagesEn = [
             },
             {
                 type: 'bento',
-                eyebrow: 'Why Laravel',
-                title: 'A framework <span class="serif-accent">that doesn\'t lock you in.</span>',
+                title: 'A framework that doesn\'t lock you in.',
                 lead: 'Laravel is the most widely used PHP framework. For you, that has very concrete consequences.',
                 items: [
                     { title: "You don't depend on me.", text: 'Thousands of developers know Laravel. If you ever change developers, your code stays readable and easy to pick up.' },
@@ -64,14 +61,14 @@ export const pagesEn = [
             },
             {
                 type: 'cases',
-                title: 'Projects <span class="serif-accent">in production.</span>',
+                title: 'Projects in production.',
                 lead: 'Platforms, e-commerce and business tools built with PHP / Laravel.',
                 items: [CASE.jecherche, CASE.huggys],
             },
             { type: 'steps' },
         ],
-        ytTitle: "I don't just write Laravel, <span class=\"serif-accent\">I teach it.</span>",
-        ytText: "On YouTube, I teach other developers to write clean Laravel code (in French). I also write articles for Laravel France, the French-speaking Laravel community. Your project is in the hands of someone who knows the tool inside out.",
+        ytTitle: "I don't just write Laravel, I teach it.",
+        ytText: "On YouTube, I teach other developers to write clean Laravel code (in French). I also write articles for Laravel France, the French-speaking Laravel community.",
         faq: [
             ['Can you take over an existing Laravel app?', "Yes, it happens a lot. I look at the existing code first, then we decide together whether to improve it or start again on a clean base."],
             ['Which Laravel version do you use?', "The latest stable version when we start. After that, I can help you keep up with updates."],
@@ -95,15 +92,13 @@ export const pagesEn = [
             ...IMG.huggys,
             alt: "Screenshot of Huggy's, a restaurant management app",
             disc: 'is-sun',
-            stickers: [{ text: 'Custom-built', cls: 'sticker-goblin', r: '-5deg' }, { text: 'Zero templates', cls: 'sticker-blush', r: '4deg' }],
         },
         sections: [
             {
                 type: 'split',
-                eyebrow: 'Sound familiar?',
-                title: 'Your business grew, <span class="serif-accent">your tools didn\'t.</span>',
+                title: 'Your business grew, your tools didn\'t.',
                 paragraphs: [
-                    "Off-the-shelf software often does 80% of the job, and the rest gets done by hand. That rest is where you lose time every single day.",
+                    "Off-the-shelf software covers part of the job, and the rest gets done by hand. That rest is where you lose time every single day.",
                     'Custom business software starts from how you actually work, not the other way around.',
                 ],
                 listTitle: 'The telltale signs',
@@ -111,8 +106,7 @@ export const pagesEn = [
             },
             {
                 type: 'features',
-                eyebrow: 'What your tool can do',
-                title: 'A tool that <span class="serif-accent">works for you.</span>',
+                title: 'A tool that works for you.',
                 items: [
                     { icon: 'calendar', title: 'Scheduling & shifts', text: 'Teams, appointments, jobs: everyone sees the same thing, up to date.' },
                     { icon: 'box', title: 'Orders & inventory', text: 'Supplier orders, deliveries, stock counts, alerts when something runs low.' },
@@ -127,7 +121,7 @@ export const pagesEn = [
             },
             {
                 type: 'cases',
-                title: 'Business tools <span class="serif-accent">used every day.</span>',
+                title: 'Two business tools I built',
                 items: [CASE.huggys, CASE.ophtime],
             },
             { type: 'steps' },
@@ -154,13 +148,11 @@ export const pagesEn = [
             wa: 'Hi Ludo, I need an API or an integration:',
             ...IMG.stockath,
             alt: 'Screenshot of Stock Ath, an online store',
-            stickers: [{ text: 'REST API', cls: 'sticker-sun', r: '-5deg' }, { text: 'Zero double entry', cls: 'sticker-goblin', r: '4deg' }],
         },
         sections: [
             {
                 type: 'features',
-                eyebrow: 'What I do',
-                title: 'Data that flows, <span class="serif-accent">without you.</span>',
+                title: 'Data that flows, without you.',
                 items: [
                     { icon: 'api', title: 'Custom APIs', text: 'For your mobile app, your partners or your own tools: clear, versioned, documented.' },
                     { icon: 'plug', title: 'Integrations', text: 'Connecting your website, CRM, accounting, payments or e-commerce.' },
@@ -170,8 +162,7 @@ export const pagesEn = [
             },
             {
                 type: 'split',
-                eyebrow: 'In practice',
-                title: 'Less copy-pasting, <span class="serif-accent">fewer mistakes.</span>',
+                title: 'Less copy-pasting, fewer mistakes.',
                 paragraphs: [
                     "Every time someone copies data from one tool to another, you pay twice: first in time, then in mistakes.",
                     'A well-built integration runs quietly, and warns you when something goes wrong.',
@@ -182,7 +173,7 @@ export const pagesEn = [
             },
             {
                 type: 'cases',
-                title: 'Projects <span class="serif-accent">plugged into their ecosystem.</span>',
+                title: 'Projects plugged into their ecosystem.',
                 items: [CASE.stockath, CASE.huggys],
             },
             { type: 'steps' },
@@ -210,13 +201,11 @@ export const pagesEn = [
             ...IMG.ophtime,
             alt: 'Screenshot of Ophtime, a scheduling web app',
             disc: 'is-blush',
-            stickers: [{ text: 'Code audit', cls: 'sticker-sun', r: '-5deg' }, { text: 'Upgrades', cls: 'sticker-goblin', r: '4deg' }],
         },
         sections: [
             {
                 type: 'split',
-                eyebrow: 'Ring a bell?',
-                title: 'An app that works, <span class="serif-accent">but for how long?</span>',
+                title: 'An app that works, but for how long?',
                 paragraphs: [
                     "An app that's no longer updated doesn't break overnight. It gets slower, more fragile, and every change costs a little more.",
                     'Rewriting everything is rarely the right answer. We start by looking at what\'s there.',
@@ -227,8 +216,7 @@ export const pagesEn = [
             },
             {
                 type: 'features',
-                eyebrow: 'How I go about it',
-                title: 'Understand first, <span class="serif-accent">then fix.</span>',
+                title: 'Understand first, then fix.',
                 items: [
                     { icon: 'search', title: 'Audit', text: "I read the existing code and write you a plain-language report: what's fine, what's risky, what's costly." },
                     { icon: 'check', title: 'Decision', text: 'Improve what exists or start again on a clean base: we choose together, with the numbers in hand.' },
@@ -238,8 +226,7 @@ export const pagesEn = [
             },
             {
                 type: 'bento',
-                eyebrow: 'What you get',
-                title: 'An app you can <span class="serif-accent">grow again.</span>',
+                title: 'An app you can grow again.',
                 items: [
                     { title: 'You know where you stand.', text: "A clear assessment of your app that you can show to anyone, even if you don't work with me afterwards." },
                     { title: 'More secure', text: 'Maintained versions, with up-to-date security patches.' },
@@ -271,13 +258,11 @@ export const pagesEn = [
             wa: "Hi Ludo, I'm in Normandy and I have a project:",
             ...IMG.youhome,
             alt: 'Screenshot of YouHome, a real estate agency website',
-            stickers: [{ text: '📍 Normandy', r: '-5deg' }, { text: 'FR · EN', cls: 'sticker-sun', r: '4deg' }],
         },
         sections: [
             {
                 type: 'split',
-                eyebrow: 'A developer nearby',
-                title: 'Caen, Rouen, Le Havre, <span class="serif-accent">or anywhere else.</span>',
+                title: 'Caen, Rouen, Le Havre, or anywhere else.',
                 paragraphs: [
                     "Whether your company is in Caen, Rouen, Le Havre, Cherbourg, Évreux, Alençon or Lisieux, or further afield, we work the same way: a free first call, a detailed quote, then regular video calls.",
                     'In English or French, and one contact from start to finish. No sales rep, no project manager passing messages along.',
@@ -288,10 +273,9 @@ export const pagesEn = [
             },
             {
                 type: 'bento',
-                eyebrow: 'Why me',
-                title: 'An independent developer <span class="serif-accent">who picks up the phone.</span>',
+                title: 'An independent developer who picks up the phone.',
                 items: [
-                    { title: 'One person, from the first call to launch.', text: 'You talk directly to the person writing the code. What you say on Monday is in the code on Tuesday.' },
+                    { title: 'One person, from the first call to launch.', text: 'You talk directly to the person writing the code.' },
                     { title: 'Tools built for your business', text: 'Your trade, your words, your processes. Not a template bent out of shape to fit.' },
                     { title: 'You follow every step', text: 'A staging site to check progress whenever you like, and nothing goes live without your go-ahead.' },
                     { title: 'Your code is yours', text: 'You get the source code and every access.' },
@@ -300,7 +284,7 @@ export const pagesEn = [
             },
             {
                 type: 'cases',
-                title: 'A few projects <span class="serif-accent">live online.</span>',
+                title: 'A few projects live online.',
                 items: [CASE.youhome, CASE.ophtime],
             },
             { type: 'steps' },

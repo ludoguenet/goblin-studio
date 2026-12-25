@@ -3,12 +3,12 @@
 // Portfolio projects were built in-house before Goblin Studio: the cases block says so.
 
 export const IMG = {
-    ophtime: { img: '/images/portfolio/ophtime.webp', w: 1600, h: 875, url: 'ophtime.be/planning' },
+    ophtime: { img: '/images/portfolio/ophtime.webp', w: 1600, h: 875, url: 'ophtime.be/planning', href: 'https://ophtime.be' },
     huggys: { img: '/images/portfolio/huggys.webp', w: 1600, h: 875, url: "huggys · back-office" },
-    jecherche: { img: '/images/portfolio/jecherche.webp', w: 1600, h: 891, url: 'jecherche.be' },
-    stockath: { img: '/images/portfolio/stockath.webp', w: 1393, h: 840, url: 'stock-ath.be' },
-    youhome: { img: '/images/portfolio/youhome.webp', w: 1600, h: 875, url: 'youhome.immo' },
-    aubange: { img: '/images/portfolio/aubange.webp', w: 1600, h: 885, url: 'aubange.be' },
+    jecherche: { img: '/images/portfolio/jecherche.webp', w: 1600, h: 891, url: 'jecherche.be', href: 'https://jecherche.be' },
+    stockath: { img: '/images/portfolio/stockath.webp', w: 1393, h: 840, url: 'stock-ath.be', href: 'https://www.stock-ath.be' },
+    youhome: { img: '/images/portfolio/youhome.webp', w: 1600, h: 875, url: 'youhome.immo', href: 'https://youhome.immo' },
+    aubange: { img: '/images/portfolio/aubange.webp', w: 1600, h: 885, url: 'aubange.be', href: 'https://aubange.be' },
 };
 
 const CASE = {
@@ -36,13 +36,11 @@ export const pages = [
             wa: "Bonjour Ludo, j'ai un projet Laravel :",
             ...IMG.jecherche,
             alt: 'Capture de JeCherche, une plateforme développée avec Laravel',
-            stickers: [{ text: 'PHP · Laravel', cls: 'sticker-sun', r: '-6deg' }, { text: 'Fait main', cls: 'sticker-goblin', r: '5deg' }],
         },
         sections: [
             {
                 type: 'features',
-                eyebrow: 'Ce que je construis',
-                title: 'Laravel, <span class="serif-accent">pour tout ton projet.</span>',
+                title: 'Laravel, pour tout ton projet.',
                 lead: 'Une seule base de code pour ton application, ton back-office et ton API : plus simple à faire évoluer, plus simple à maintenir.',
                 items: [
                     { icon: 'app', title: 'Applications web', text: 'Plateformes, espaces clients, outils internes : pensés pour tes utilisateurs, pas pour un template.' },
@@ -53,8 +51,7 @@ export const pages = [
             },
             {
                 type: 'bento',
-                eyebrow: 'Pourquoi Laravel',
-                title: 'Un framework <span class="serif-accent">qui ne t\'enferme pas.</span>',
+                title: 'Un framework qui ne t\'enferme pas.',
                 lead: 'Laravel est le framework PHP le plus utilisé. Pour toi, ça a des conséquences très concrètes.',
                 items: [
                     { title: 'Tu ne dépends pas de moi.', text: "Des milliers de développeurs connaissent Laravel. Si un jour tu changes de prestataire, ton code reste lisible et repris facilement." },
@@ -66,14 +63,14 @@ export const pages = [
             },
             {
                 type: 'cases',
-                title: 'Des projets <span class="serif-accent">en production.</span>',
+                title: 'Des projets en production.',
                 lead: 'Plateformes, e-commerce et outils métier développés en PHP / Laravel.',
                 items: [CASE.jecherche, CASE.huggys],
             },
             { type: 'steps' },
         ],
-        ytTitle: 'Je ne fais pas que coder en Laravel, <span class="serif-accent">je l\'enseigne.</span>',
-        ytText: "Sur YouTube, j'apprends à d'autres développeurs à écrire du code Laravel propre, en français. J'écris aussi des articles pour Laravel France, la communauté francophone du framework. Ton projet est entre les mains de quelqu'un qui maîtrise son outil.",
+        ytTitle: 'Je ne fais pas que coder en Laravel, je l\'enseigne.',
+        ytText: "Sur YouTube, j'apprends à d'autres développeurs à écrire du code Laravel propre, en français. J'écris aussi des articles pour Laravel France, la communauté francophone du framework.",
         faq: [
             ['Tu peux reprendre une application Laravel existante ?', "Oui, c'est même fréquent. Je regarde d'abord le code en place, puis on décide ensemble s'il vaut mieux l'améliorer ou repartir sur une base saine."],
             ['Quelle version de Laravel utilises-tu ?', "La dernière version stable au moment du démarrage. Ensuite, je peux t'accompagner pour suivre les mises à jour."],
@@ -95,15 +92,13 @@ export const pages = [
             ...IMG.huggys,
             alt: "Capture de Huggy's, une application de gestion de restaurants",
             disc: 'is-sun',
-            stickers: [{ text: 'Sur mesure', cls: 'sticker-goblin', r: '-5deg' }, { text: 'Zéro template', cls: 'sticker-blush', r: '4deg' }],
         },
         sections: [
             {
                 type: 'split',
-                eyebrow: 'Tu te reconnais ?',
-                title: 'Ton activité a grandi, <span class="serif-accent">tes outils non.</span>',
+                title: 'Ton activité a grandi, tes outils non.',
                 paragraphs: [
-                    "Les logiciels du marché font souvent 80 % du travail, et le reste se fait à la main. Ce reste, c'est là que tu perds du temps tous les jours.",
+                    "Les logiciels du marché couvrent une partie du travail, et le reste se fait à la main. Ce reste, c'est là que tu perds du temps tous les jours.",
                     "Une application métier sur mesure part de ton fonctionnement réel, pas l'inverse.",
                 ],
                 listTitle: 'Les signes qui ne trompent pas',
@@ -111,8 +106,7 @@ export const pages = [
             },
             {
                 type: 'features',
-                eyebrow: 'Ce que ton outil peut faire',
-                title: 'Un outil qui <span class="serif-accent">travaille pour toi.</span>',
+                title: 'Un outil qui travaille pour toi.',
                 items: [
                     { icon: 'calendar', title: 'Planning & horaires', text: 'Équipes, rendez-vous, interventions : tout le monde voit la même chose, à jour.' },
                     { icon: 'box', title: 'Commandes & stocks', text: 'Commandes fournisseurs, réceptions, inventaires, alertes quand ça manque.' },
@@ -127,7 +121,7 @@ export const pages = [
             },
             {
                 type: 'cases',
-                title: 'Des outils métier <span class="serif-accent">utilisés tous les jours.</span>',
+                title: 'Deux outils métier que j\'ai développés',
                 items: [CASE.huggys, CASE.ophtime],
             },
             { type: 'steps' },
@@ -153,13 +147,11 @@ export const pages = [
             wa: "Bonjour Ludo, j'ai un besoin d'API ou d'intégration :",
             ...IMG.stockath,
             alt: 'Capture de Stock Ath, une boutique en ligne',
-            stickers: [{ text: 'API REST', cls: 'sticker-sun', r: '-5deg' }, { text: 'Zéro double saisie', cls: 'sticker-goblin', r: '4deg' }],
         },
         sections: [
             {
                 type: 'features',
-                eyebrow: 'Ce que je fais',
-                title: 'Des données qui circulent, <span class="serif-accent">sans toi.</span>',
+                title: 'Des données qui circulent, sans toi.',
                 items: [
                     { icon: 'api', title: 'API sur mesure', text: 'Pour ton appli mobile, tes partenaires ou tes propres outils : claire, versionnée, documentée.' },
                     { icon: 'plug', title: 'Intégrations', text: 'Relier ton site, ton CRM, ta compta, ton paiement ou ton e-commerce.' },
@@ -169,8 +161,7 @@ export const pages = [
             },
             {
                 type: 'split',
-                eyebrow: 'Concrètement',
-                title: 'Moins de copier-coller, <span class="serif-accent">moins d\'erreurs.</span>',
+                title: 'Moins de copier-coller, moins d\'erreurs.',
                 paragraphs: [
                     'Chaque fois que quelqu\'un recopie une info d\'un outil à l\'autre, tu paies deux fois : en temps, puis en erreurs.',
                     "Une intégration bien faite tourne en silence, et te prévient quand quelque chose cloche.",
@@ -181,7 +172,7 @@ export const pages = [
             },
             {
                 type: 'cases',
-                title: 'Des projets <span class="serif-accent">branchés sur leur écosystème.</span>',
+                title: 'Des projets branchés sur leur écosystème.',
                 items: [CASE.stockath, CASE.huggys],
             },
             { type: 'steps' },
@@ -207,13 +198,11 @@ export const pages = [
             ...IMG.ophtime,
             alt: "Capture d'Ophtime, une application web de planning",
             disc: 'is-blush',
-            stickers: [{ text: 'Audit du code', cls: 'sticker-sun', r: '-5deg' }, { text: 'Mises à jour', cls: 'sticker-goblin', r: '4deg' }],
         },
         sections: [
             {
                 type: 'split',
-                eyebrow: 'Ça te parle ?',
-                title: 'Une appli qui marche, <span class="serif-accent">mais pour combien de temps ?</span>',
+                title: 'Une appli qui marche, mais pour combien de temps ?',
                 paragraphs: [
                     "Une application qui n'est plus mise à jour ne casse pas du jour au lendemain. Elle devient plus lente, plus fragile, et chaque modification coûte un peu plus cher.",
                     "Tout réécrire est rarement la bonne réponse. On commence par regarder ce qui est là.",
@@ -224,8 +213,7 @@ export const pages = [
             },
             {
                 type: 'features',
-                eyebrow: 'Comment je m\'y prends',
-                title: 'D\'abord comprendre, <span class="serif-accent">ensuite réparer.</span>',
+                title: 'D\'abord comprendre, ensuite réparer.',
                 items: [
                     { icon: 'search', title: 'Audit', text: 'Je lis le code en place et je te fais un compte rendu écrit, sans jargon : ce qui va, ce qui risque, ce qui coûte.' },
                     { icon: 'check', title: 'Décision', text: "Améliorer l'existant ou repartir sur une base saine : on choisit ensemble, chiffres en main." },
@@ -235,8 +223,7 @@ export const pages = [
             },
             {
                 type: 'bento',
-                eyebrow: 'Ce que tu y gagnes',
-                title: 'Une appli que tu peux <span class="serif-accent">de nouveau faire évoluer.</span>',
+                title: 'Une appli que tu peux de nouveau faire évoluer.',
                 items: [
                     { title: 'Tu sais où tu en es.', text: "Un état des lieux clair de ton application, que tu peux montrer à qui tu veux, même si tu ne travailles pas avec moi ensuite." },
                     { title: 'Plus de sécurité', text: 'Des versions maintenues, avec les correctifs de sécurité à jour.' },
@@ -267,13 +254,11 @@ export const pages = [
             wa: "Bonjour Ludo, je suis en Normandie et j'ai un projet :",
             ...IMG.youhome,
             alt: "Capture de YouHome, un site d'agence immobilière",
-            stickers: [{ text: '📍 Normandie', r: '-5deg' }, { text: 'FR · BE', cls: 'sticker-sun', r: '4deg' }],
         },
         sections: [
             {
                 type: 'split',
-                eyebrow: 'Un dev près de chez toi',
-                title: 'Caen, Rouen, Le Havre, <span class="serif-accent">ou ailleurs.</span>',
+                title: 'Caen, Rouen, Le Havre, ou ailleurs.',
                 paragraphs: [
                     "Que ton entreprise soit à Caen, Rouen, Le Havre, Cherbourg, Évreux, Alençon ou Lisieux, on travaille de la même façon : un premier échange gratuit, une proposition chiffrée, puis des points réguliers en visio.",
                     'Même langue, même fuseau horaire, et un seul interlocuteur du début à la fin. Pas de commercial, pas de chef de projet qui transmet.',
@@ -284,10 +269,9 @@ export const pages = [
             },
             {
                 type: 'bento',
-                eyebrow: 'Pourquoi moi',
-                title: 'Un dev indépendant, <span class="serif-accent">qui répond au téléphone.</span>',
+                title: 'Un dev indépendant, qui répond au téléphone.',
                 items: [
-                    { title: 'Un seul interlocuteur, du premier appel à la mise en ligne.', text: 'Tu parles directement à celui qui code. Ce que tu dis le lundi est dans le code le mardi.' },
+                    { title: 'Un seul interlocuteur, du premier appel à la mise en ligne.', text: 'Tu parles directement à celui qui code.' },
                     { title: 'Des outils faits pour ton activité', text: 'Ton métier, tes mots, tes process. Pas un template qu\'on tord pour qu\'il rentre.' },
                     { title: 'Tu suis chaque étape', text: 'Une préprod pour voir l\'avancement quand tu veux, et rien ne part en ligne sans ton accord.' },
                     { title: 'Ton code t\'appartient', text: 'Le code source et tous les accès te reviennent.' },
@@ -296,7 +280,7 @@ export const pages = [
             },
             {
                 type: 'cases',
-                title: 'Quelques projets <span class="serif-accent">en ligne.</span>',
+                title: 'Quelques projets en ligne.',
                 items: [CASE.youhome, CASE.ophtime],
             },
             { type: 'steps' },

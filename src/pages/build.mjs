@@ -116,22 +116,22 @@ const UI = {
         locale: 'fr_FR', altLocale: 'en_US',
         card: 'social-card.png?v=8', cardAlt: 'Goblin Studio — Tes idées. Du code propre. Des apps qui tournent.',
         home: 'Accueil', crumbs: "Fil d'Ariane",
-        available: 'Disponible dès maintenant', cta: 'Parlons de ton projet', seeWork: 'Voir les projets',
+        available: 'Disponible dès maintenant', seeWork: 'Voir les projets',
         reassure: ['Premier échange gratuit', 'Réponse sous 24 h', 'Je forme les devs sur YouTube'],
-        examples: 'Exemples', casesNote: '* Projets réalisés en entreprise avant la création de Goblin Studio.',
-        method: 'La méthode', methodTitle: 'Quatre étapes, <span class="serif-accent">sans surprise.</span>',
+        casesNote: '* Projets réalisés en entreprise avant la création de Goblin Studio.',
+        methodTitle: 'Comment ça se passe',
         methodLead: "Tu suis l'avancement sur une préprod et tu valides chaque étape avant la suivante. Le prix est fixé avant de commencer.",
-        step: 'Étape', youGet: 'Tu reçois',
+        youGet: 'Tu reçois',
         steps: [
             ['On échange', 'On parle de tes besoins, de tes objectifs et de tes contraintes.', 'Un compte rendu écrit'],
-            ['On réfléchit', 'On définit une solution technique et une direction claire.', 'Une proposition chiffrée'],
+            ['On réfléchit', 'Je te propose une solution, un prix et un planning.', 'Une proposition chiffrée'],
             ['On construit', 'Développement, tests et ajustements au fil du projet.', 'Un accès à la préprod'],
             ['On lance', 'Mise en production et accompagnement pour la suite.', 'La mise en ligne et le suivi'],
         ],
-        ytAria: 'La chaîne YouTube de Ludo', ytEyebrow: 'Sur YouTube', ytLink: 'Voir la chaîne',
-        ytTitle: 'Un dev qui code pour toi, <span class="serif-accent">et qui l\'enseigne aux autres.</span>',
+        ytLink: 'Voir la chaîne',
+        ytTitle: 'Un dev qui code pour toi, et qui l\'enseigne aux autres.',
         ytText: "Sur ma chaîne, j'apprends à d'autres développeurs à écrire du code propre : Laravel, PHP et Rust, en français. Expliquer son code à des devs, c'est le meilleur test qui soit.",
-        faqTitle: 'Tu demandes. <span class="serif-accent">Je réponds.</span>',
+        faqTitle: 'Questions fréquentes',
         seeAlso: 'Voir aussi',
         ctaTitle: 'Parlons de ton projet, <span class="serif-accent">sans engagement.</span>',
         ctaText: 'Le premier échange est gratuit. Je te réponds sous 24 h.',
@@ -142,22 +142,22 @@ const UI = {
         locale: 'en_US', altLocale: 'fr_FR',
         card: 'social-card-en.png?v=2', cardAlt: 'Goblin Studio — Your ideas. Clean code. Apps that run.',
         home: 'Home', crumbs: 'Breadcrumb',
-        available: 'Available now', cta: 'Start a project', seeWork: 'See the work',
+        available: 'Available now', seeWork: 'See the work',
         reassure: ['Free first call', 'Reply within 24 h', 'I teach developers on YouTube'],
-        examples: 'Examples', casesNote: '* Projects built in-house at previous companies, before Goblin Studio.',
-        method: 'The process', methodTitle: 'Four steps, <span class="serif-accent">no surprises.</span>',
+        casesNote: '* Projects built in-house at previous companies, before Goblin Studio.',
+        methodTitle: 'How it works',
         methodLead: 'You follow progress on a staging site and approve each step before the next one. The price is set before we start.',
-        step: 'Step', youGet: 'You get',
+        youGet: 'You get',
         steps: [
             ['We talk', 'We go over your needs, your goals and your constraints.', 'A written summary'],
-            ['We plan', 'We settle on a technical solution and a clear direction.', 'A detailed quote'],
+            ['We plan', 'I suggest a solution, a price and a schedule.', 'A detailed quote'],
             ['We build', 'Development, testing and adjustments as the project goes.', 'Access to the staging site'],
             ['We launch', 'Going live, and support for what comes next.', 'Launch and follow-up'],
         ],
-        ytAria: "Ludo's YouTube channel", ytEyebrow: 'On YouTube', ytLink: 'Visit the channel',
-        ytTitle: 'A developer who codes for you, <span class="serif-accent">and teaches it to others.</span>',
+        ytLink: 'Visit the channel',
+        ytTitle: 'A developer who codes for you, and teaches it to others.',
         ytText: 'On my channel, I teach other developers to write clean code: Laravel, PHP and Rust, in French. Explaining your code to developers is the best test there is.',
-        faqTitle: 'You ask. <span class="serif-accent">I answer.</span>',
+        faqTitle: 'Frequently asked questions',
         seeAlso: 'See also',
         ctaTitle: "Let's talk about your project, <span class=\"serif-accent\">no strings attached.</span>",
         ctaText: "The first call is free. I'll get back to you within 24 h.",
@@ -188,6 +188,7 @@ const ICONS = {
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+const ARROW_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const WA_GLYPH = between(homeFr, '<span class="btn-glyph">', '</span>');
 
@@ -212,8 +213,8 @@ function hero(p, lang) {
                 <h1 class="page-title mt-6">${h.title}</h1>
                 <p class="lead mt-8 max-w-[520px]">${h.lead}</p>
                 <div class="hero-actions mt-10">
-                    ${btn(h.cta || t.cta, { wa: h.wa, cls: 'btn-dark btn-raise' })}
-                    <a href="${base}#projets" class="hero-link">${t.seeWork} ${ARROW.replace('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>', '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>')}</a>
+                    ${btn(t.whatsapp, { wa: h.wa, glyph: true })}
+                    <a href="${base}#projets" class="hero-link">${t.seeWork} ${ARROW_OUT}</a>
                 </div>
                 <p class="hero-reassure mt-5"><span>${t.reassure[0]}</span><span>${t.reassure[1]}</span><a href="${base}#youtube" class="hero-reassure-yt">${t.reassure[2]}</a></p>
             </div>
@@ -223,7 +224,6 @@ function hero(p, lang) {
                     <div class="app-bar"><span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="app-url">${h.url}</span></div>
                     <img src="${h.img}" alt="${esc(h.alt)}" width="${h.w}" height="${h.h}" fetchpriority="high" decoding="async">
                 </div>
-                ${(h.stickers || []).map((s, i) => `<span class="sticker ${s.cls || ''} sticker-float ph-st-${i + 1}" style="--r:${s.r || '-4deg'};--delay:${-i * 1.5}s">${s.text}</span>`).join('\n                ')}
             </div>
         </section>`;
 }
@@ -233,8 +233,7 @@ function features(s) {
         <div class="panel-wrap mt-6">
         <section class="panel panel-mist"${s.id ? ` id="${s.id}"` : ''}>
             <div class="text-center max-w-2xl mx-auto fade-up">
-                <span class="eyebrow">${s.eyebrow}</span>
-                <h2 class="section-title mt-4">${s.title}</h2>
+                <h2 class="section-title">${s.title}</h2>
                 ${s.lead ? `<p class="lead mt-6">${s.lead}</p>` : ''}
             </div>
             <ul class="features mt-14 fade-up">
@@ -254,8 +253,7 @@ function split(s) {
         <section class="container-site py-20 md:py-28">
             <div class="split fade-up">
                 <div>
-                    <span class="eyebrow">${s.eyebrow}</span>
-                    <h2 class="section-title mt-4">${s.title}</h2>
+                    <h2 class="section-title">${s.title}</h2>
                     ${(s.paragraphs || []).map((t) => `<p class="lead mt-6">${t}</p>`).join('\n                    ')}
                 </div>
                 <div class="split-card ${s.tone ? `split-${s.tone}` : ''}">
@@ -274,12 +272,11 @@ function bento(s) {
     return `
         <section class="container-site py-20 md:py-28">
             <div class="max-w-2xl fade-up">
-                <span class="eyebrow">${s.eyebrow}</span>
-                <h2 class="section-title mt-4">${s.title}</h2>
+                <h2 class="section-title">${s.title}</h2>
                 ${s.lead ? `<p class="lead mt-6">${s.lead}</p>` : ''}
             </div>
             <div class="bento mt-12 fade-up">
-                ${s.items.map((it, i) => `<div class="bento-card ${tones[i] || ''}"><span class="bento-num">${String(i + 1).padStart(2, '0')}</span><h3>${it.title}</h3><p>${it.text}</p></div>`).join('\n                ')}
+                ${s.items.map((it, i) => `<div class="bento-card ${tones[i] || ''}"><h3>${it.title}</h3><p>${it.text}</p></div>`).join('\n                ')}
             </div>
         </section>`;
 }
@@ -289,8 +286,7 @@ function cases(s, lang) {
     return `
         <section class="container-site py-20 md:py-28">
             <div class="max-w-2xl fade-up">
-                <span class="eyebrow">${s.eyebrow || t.examples}</span>
-                <h2 class="section-title mt-4">${s.title}</h2>
+                <h2 class="section-title">${s.title}</h2>
                 ${s.lead ? `<p class="lead mt-6">${s.lead}</p>` : ''}
             </div>
             <div class="cases mt-12 fade-up">
@@ -300,7 +296,7 @@ function cases(s, lang) {
                         <img src="${c.img}" alt="${esc(c.alt)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async">
                     </div>
                     <span class="font-mono text-xs text-grayish mt-6 block">${c.sector}</span>
-                    <h3 class="text-2xl font-medium mt-2">${c.name}</h3>
+                    <h3 class="text-2xl font-medium mt-2">${c.href ? `<a href="${c.href}" target="_blank" rel="noopener noreferrer" class="case-link">${c.name} ${ARROW_OUT}</a>` : c.name}</h3>
                     <p class="text-grayish mt-2 leading-relaxed">${c.text}</p>
                 </article>`).join('\n                ')}
             </div>
@@ -310,19 +306,16 @@ function cases(s, lang) {
 
 function steps(s, lang) {
     const ui = UI[lang];
-    const look = [['', '-3deg'], ['sticker-sun', '3deg'], ['sticker-blush', '-4deg'], ['sticker-goblin', '4deg']];
-    const list = ui.steps.map((step, i) => [...look[i], ...step]);
     return `
         <div class="panel-wrap">
         <section class="panel panel-mist">
             <div class="text-center max-w-2xl mx-auto fade-up">
-                <span class="eyebrow">${ui.method}</span>
-                <h2 class="section-title mt-4">${ui.methodTitle}</h2>
+                <h2 class="section-title">${ui.methodTitle}</h2>
                 <p class="lead mt-6">${ui.methodLead}</p>
             </div>
             <ol class="steps mt-14 fade-up">
-                ${list.map(([cls, r, t, d, get], i) => `<li class="step">
-                    <span class="sticker ${cls} sticker-sm self-start" style="--r:${r}">${ui.step} ${i + 1}</span>
+                ${ui.steps.map(([t, d, get], i) => `<li class="step">
+                    <span class="step-num">${i + 1}</span>
                     <h3>${t}</h3>
                     <p>${d}</p>
                     <p class="step-get"><span>${ui.youGet}</span>${get}</p>
@@ -337,14 +330,13 @@ function youtube(p, lang) {
     return `
         <section class="container-site py-20 md:py-28">
             <div class="yt-band fade-up">
-                <a href="https://www.youtube.com/@ludovicguenet" target="_blank" rel="noopener noreferrer" class="yt-band-thumb" aria-label="${esc(t.ytAria)}">
+                <div class="yt-band-thumb">
                     <img src="/images/youtube/rust-ep1.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-                </a>
+                </div>
                 <div>
-                    <span class="eyebrow">${t.ytEyebrow}</span>
-                    <h2 class="section-title-sm mt-3">${p.ytTitle || t.ytTitle}</h2>
+                    <h2 class="section-title-sm">${p.ytTitle || t.ytTitle}</h2>
                     <p class="text-grayish mt-4 max-w-xl">${p.ytText || t.ytText}</p>
-                    <a href="https://www.youtube.com/@ludovicguenet" target="_blank" rel="noopener noreferrer" class="hero-link mt-6">${t.ytLink} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                    <a href="https://www.youtube.com/@ludovicguenet" target="_blank" rel="noopener noreferrer" class="hero-link yt-band-link mt-6">${t.ytLink} ${ARROW_OUT}</a>
                 </div>
             </div>
         </section>`;
@@ -355,8 +347,7 @@ function faq(p, lang) {
     return `
         <section class="container-site pb-20 md:pb-28" id="faq">
             <div class="text-center fade-up">
-                <span class="eyebrow">Questions</span>
-                <h2 class="section-title mt-4">${t.faqTitle}</h2>
+                <h2 class="section-title">${t.faqTitle}</h2>
             </div>
             <div class="faq mt-12 fade-up">
                 ${p.faq.map(([q, a]) => `<details>

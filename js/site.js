@@ -288,21 +288,6 @@ document.querySelectorAll('[data-carousel]').forEach(function(root) {
     }, true);
     track.addEventListener('dragstart', function(e) { e.preventDefault(); });
 
-    // « Livré » stamp: lands once on each project as it comes into view
-    if ('IntersectionObserver' in window && !prefersReducedMotion) {
-        var stamp = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (!entry.isIntersecting) return;
-                var slide = entry.target;
-                setTimeout(function() { slide.classList.add('is-in'); }, 250);
-                stamp.unobserve(slide);
-            });
-        }, { threshold: 0.6 });
-        slides.forEach(function(slide) { stamp.observe(slide); });
-    } else {
-        slides.forEach(function(slide) { slide.classList.add('is-in'); });
-    }
-
     update();
 });
 

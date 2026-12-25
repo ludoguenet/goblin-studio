@@ -75,6 +75,24 @@ Motion stays subtle and is disabled under `prefers-reduced-motion` (stickers sto
 
 ---
 
+## 0b. Unslop pass (December 2026, supersedes section 0 and everything below where they conflict)
+
+From the « How to unslop your UI, part 1 » tips. The rule behind it: say each thing once, and decorate only what is exceptional.
+
+- **Serif accent and highlighter**: hero, comparator and contact titles on the home; hero and final CTA on service pages. Every other title is plain and descriptive (« Ce que je construis », « Comment ça se passe », « Questions fréquentes »).
+- **No eyebrow above a title.** `.eyebrow` stays only where it is the heading itself (« Voir aussi »).
+- **Stickers**: only « Avant » / « Après » on the comparator. No « Livré » stamp, no floating stickers, no floating cards. The one badge is the availability status in the hero (« Basé en Normandie » on the Normandy page).
+- **Numbers** only on real sequences: the four steps (`.step-num`) and the carousel counter. Not on bento cards, menu links or projects.
+- **Removed from the home**: hero facts and café card, scrolling band, the four Expertises cards, « Par secteur » chips, À propos facts, the fake browser in Méthode, the CTA band (service pages keep theirs, they have no form).
+- **« Pourquoi moi »** has three cards (`.bento-3`). « Réponse sous 24 h » appears in the hero, the contact text and the WhatsApp header, nowhere else on the home.
+- **Buttons say what they open**: « Écrire sur WhatsApp » (with the glyph) opens the chat, « Parlons de ton projet » goes to the form.
+- **À propos** speaks as « je », like the rest of the site.
+- **Whole cards are links**: service page cases (when the site is public) and the YouTube band, through a stretched `::after`.
+- **`.chip`** exists twice: link chips are scoped to `.chips`, the contact form owns the bare `.chip`.
+- The social cards (`src/social-card*.html`) were not changed and still show the older sticker and café card.
+
+---
+
 ## 1. Brand in one line
 
 | | |
