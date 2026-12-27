@@ -334,7 +334,7 @@ Goblin background, padding `0 .13em .05em`, `rotate(-1deg)`, `white-space: nowra
 - ≤640px: one column, padding 24, number 64px, title 28px, sticky offsets `96px + i × 16px`.
 
 ### Footer socials — `.footer-social`
-A « Retrouve-moi » row in the footer: 40px squares, 1px paper/15 border, 16px icons at paper/80. Hover: paper background, ink icon. Each has an `aria-label`.
+A « Retrouve-moi » row in the footer: 40px squares, 1px paper/15 border, 16px icons at paper/80 (24px for Fiverr, whose icon is a wordmark). Hover: paper background, ink icon. Each has an `aria-label`.
 
 ### Contact — left column
 Eyebrow, title (« Un projet / en tête ? / Parlons-en » with the ink highlighter), one line « Je te réponds sous 24 heures. Tu préfères écrire directement ? », then:
