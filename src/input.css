@@ -280,19 +280,14 @@ body {
     }
 
     .nav-logo-mark {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        background: var(--color-goblin);
-        overflow: hidden;
-        display: grid;
-        place-items: end center;
+        width: 36px;
+        color: var(--color-ink);
     }
 
-    .nav-logo-mark img {
-        width: 30px;
+    .nav-logo-mark svg {
+        display: block;
+        width: 100%;
         height: auto;
-        transform: translateY(3px);
     }
 
     .nav-links {

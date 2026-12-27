@@ -62,7 +62,7 @@ Motion stays subtle and is disabled under `prefers-reduced-motion` (stickers sto
 
 **WhatsApp chat.** `.wa` widget fixed bottom right (the back-to-top button sits above it): ink launcher with a green glyph and a green badge, a teaser pill once per visit after 4 s, and a borderless panel with a soft shadow (green header with the mascot avatar, « Réponse sous 24 h », warm-grey body, greeting bubble, quick-reply chips, textarea, « Continuer sur WhatsApp » → `wa.me/33642498653?text=…`, link to the form). On mobile the panel is a bottom sheet. Any element with `data-wa-open` (and optional `data-wa-topic`) opens it. Escape / outside click close it.
 
-**Social card.** `images/social-card.png` (1200×630) is rendered from `src/social-card.html` with headless Chrome (command at the top of that file). It repeats the hero: white background, « Disponible dès maintenant » badge, the three-line title with the serif middle line, the green sun with the mascot and sparkles, a sun "PHP · Laravel" sticker and the "Codé avec du café" card. Bump `?v=` on `og:image` and `twitter:image` when it changes. The manifest's theme and background colours are white `#ffffff`, like the page and `theme-color`. Favicons (mascot on green) are unchanged.
+**Social card.** `images/social-card.png` (1200×630) is rendered from `src/social-card.html` with headless Chrome (command at the top of that file). It repeats the hero: white background, « Disponible dès maintenant » badge, the three-line title with the serif middle line, the green sun with the mascot and sparkles, a sun "PHP · Laravel" sticker and the "Codé avec du café" card. Bump `?v=` on `og:image` and `twitter:image` when it changes. The manifest's theme and background colours are white `#ffffff`, like the page and `theme-color`. Favicons: see « Logo: the grin » in 0b.
 
 **Multilingual: French and English (Dec 2026).** French stays at the root and is the source. English lives under `/en/`, pitched to international remote clients ("based in Normandy, France, working remotely with teams in France, Belgium and beyond"; YouTube is noted as being in French). URL map: `/` ↔ `/en/`, `/developpeur-laravel/` ↔ `/en/laravel-developer/`, `/application-metier-sur-mesure/` ↔ `/en/custom-business-software/`, `/developpement-api/` ↔ `/en/api-development/`, `/refonte-maintenance-application-web/` ↔ `/en/web-app-redesign-maintenance/`, `/developpeur-web-normandie/` ↔ `/en/web-developer-normandy/`.
 - **English home** `en/index.html` is **generated**: `npm run build` applies the `[french, english]` pairs of `src/i18n/home.en.mjs` to `index.html`. Never edit `en/index.html`. When you change French copy on the home, update its pair: the build fails if a French string is no longer found, and if French words or accents are left on any English page (proper nouns are allowed in `ALLOWED` in `build.mjs`). Service-page links and the switcher are rewritten by the build, not the map.
@@ -90,6 +90,12 @@ From the « How to unslop your UI, part 1 » tips. The rule behind it: say each 
 - **Whole cards are links**: service page cases (when the site is public) and the YouTube band, through a stretched `::after`.
 - **`.chip`** exists twice: link chips are scoped to `.chips`, the contact form owns the bare `.chip`.
 - The social cards (`src/social-card*.html`) were not changed and still show the older sticker and café card.
+
+**Logo: the grin (December 2026).** A flat half disc (the mouth) with one off-centre fang, next to « Goblin » in ink and « Studio » in grayish. It replaces the mascot in the header mark, favicons, app icons and the social card brand line. The mascot stays in the hero, the contact portrait and the WhatsApp header, where it stands for Ludo.
+- **Geometry** (viewBox 100 × 50): mouth `M0 0h100a50 50 0 0 1-100 0Z`, fang `M56 0h26L69 24.5Z`. Always flat side up: never tilt it, add eyes or a second fang.
+- **Colours**: on white or mist, ink mouth and green fang (`images/logo/mark.svg`); on ink, green mouth and white fang (`mark-on-dark.svg`); on green, ink mouth and white fang (`mark-on-green.svg`).
+- **Header**: `.nav-logo-mark`, inline SVG, 36px wide, no disc behind it.
+- **Icons**: ink grin on a green square. `favicon.svg`, `favicon.ico` and the 16 / 32px PNGs have rounded corners and a larger fang so it stays readable. The Apple and Android icons are full bleed, with the grin at 64% of the width (maskable safe zone). Bump `?v=` on the icon links and in `site.webmanifest` when they change.
 
 ---
 
@@ -249,7 +255,7 @@ Never repeat the same layout in two consecutive sections.
 
 ### Header and navigation — `.site-header`
 - Sticky, 76px tall (8px top + 60px bar + 8px bottom). **No border.** Transparent at the top of the page. After 24px of scroll it turns `paper/88` with a 14px blur and a soft shadow (`.is-scrolled`).
-- Logo: `GOBLIN` in ink + `STUDIO` in grayish, 18px/600, tracking −0.02em. Text only, no mark.
+- Logo: the grin mark (36px wide, see 0b) + `Goblin` in ink + `Studio` in grayish, 18px/600, tracking −0.02em.
 - **Segmented links (`.nav-links`):** the four links sit in a mist band with 4px padding. Each link is 36px tall, 16px padding, grayish → ink on hover or when current.
   - A white chip (`.nav-indicator`, soft shadow) slides behind the hovered link (380ms) and rests on the current section, tracked with an IntersectionObserver on the section ids. It's hidden near the top of the page.
 - Right: `.btn.btn-dark.btn-sm` « Parlons de ton projet ».

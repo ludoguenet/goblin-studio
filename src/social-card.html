@@ -88,17 +88,9 @@
         .brand b { font-weight: 600; }
         .brand b span { color: var(--grayish); }
 
-        .brand-mark {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--goblin);
-            overflow: hidden;
-            display: grid;
-            place-items: end center;
-        }
+        .brand-mark { width: 52px; }
 
-        .brand-mark img { width: 41px; transform: translateY(4px); }
+        .brand-mark svg { display: block; width: 100%; }
 
         .url {
             position: absolute;
@@ -200,7 +192,7 @@
         </h1>
     </div>
 
-    <div class="brand"><span class="brand-mark"><img src="../images/avatar.webp" alt=""></span><b>Goblin<span>Studio</span></b></div>
+    <div class="brand"><span class="brand-mark"><svg viewBox="0 0 100 50"><path fill="currentColor" d="M0 0h100a50 50 0 0 1-100 0Z"/><path fill="var(--goblin)" d="M56 0h26L69 24.5Z"/></svg></span><b>Goblin<span>Studio</span></b></div>
     <div class="url">goblin-studio.com</div>
 
     <div class="visual">

@@ -76,7 +76,7 @@ export const replacements = [
     <meta property="og:locale:alternate" content="fr_FR">`],
     [`content="Goblin Studio — Développement web sur mesure"`, `content="Goblin Studio — Custom web development"`],
     [`content="Applications web sur mesure, outils métier et API en PHP / Laravel. Tes idées, du code propre, des apps qui tournent."`, `content="Custom web apps, business software and APIs in PHP / Laravel. Your ideas, clean code, apps that run."`],
-    [`images/social-card.png?v=8`, `images/social-card-en.png?v=2`],
+    [`images/social-card.png?v=9`, `images/social-card-en.png?v=3`],
     [`content="Goblin Studio — Tes idées. Du code propre. Des apps qui tournent."`, `content="Goblin Studio — Your ideas. Clean code. Apps that run."`],
     [`<meta property="og:url" content="https://www.goblin-studio.com/">`, `<meta property="og:url" content="https://www.goblin-studio.com/en/">`],
 

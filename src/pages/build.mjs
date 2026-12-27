@@ -114,7 +114,7 @@ const CHROME = { fr: chromeOf(homeFr, 'fr'), en: chromeOf(homeEn, 'en') };
 const UI = {
     fr: {
         locale: 'fr_FR', altLocale: 'en_US',
-        card: 'social-card.png?v=8', cardAlt: 'Goblin Studio — Tes idées. Du code propre. Des apps qui tournent.',
+        card: 'social-card.png?v=9', cardAlt: 'Goblin Studio — Tes idées. Du code propre. Des apps qui tournent.',
         home: 'Accueil', crumbs: "Fil d'Ariane",
         available: 'Disponible dès maintenant', seeWork: 'Voir les projets',
         reassure: ['Premier échange gratuit', 'Réponse sous 24 h', 'Je forme les devs sur YouTube'],
@@ -140,7 +140,7 @@ const UI = {
     },
     en: {
         locale: 'en_US', altLocale: 'fr_FR',
-        card: 'social-card-en.png?v=2', cardAlt: 'Goblin Studio — Your ideas. Clean code. Apps that run.',
+        card: 'social-card-en.png?v=3', cardAlt: 'Goblin Studio — Your ideas. Clean code. Apps that run.',
         home: 'Home', crumbs: 'Breadcrumb',
         available: 'Available now', seeWork: 'See the work',
         reassure: ['Free first call', 'Reply within 24 h', 'I teach developers on YouTube'],
