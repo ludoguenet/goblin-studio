@@ -310,11 +310,11 @@ function steps(s, lang) {
         <div class="panel-wrap">
         <section class="panel panel-mist">
             <div class="text-center max-w-2xl mx-auto fade-up">
-                <h2 class="section-title">${ui.methodTitle}</h2>
-                <p class="lead mt-6">${ui.methodLead}</p>
+                <h2 class="section-title">${s.title || ui.methodTitle}</h2>
+                <p class="lead mt-6">${s.lead || ui.methodLead}</p>
             </div>
             <ol class="steps mt-14 fade-up">
-                ${ui.steps.map(([t, d, get], i) => `<li class="step">
+                ${(s.items || ui.steps).map(([t, d, get], i) => `<li class="step">
                     <span class="step-num">${i + 1}</span>
                     <h3>${t}</h3>
                     <p>${d}</p>
@@ -327,16 +327,18 @@ function steps(s, lang) {
 
 function youtube(p, lang) {
     const t = UI[lang];
+    // A page can point to one video instead of the channel: yt: { href, img, label }.
+    const yt = p.yt || { href: 'https://www.youtube.com/@ludovicguenet', img: '/images/youtube/rust-ep1.webp', label: t.ytLink };
     return `
         <section class="container-site py-20 md:py-28">
             <div class="yt-band fade-up">
                 <div class="yt-band-thumb">
-                    <img src="/images/youtube/rust-ep1.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+                    <img src="${yt.img}" alt="" width="960" height="540" loading="lazy" decoding="async">
                 </div>
                 <div>
                     <h2 class="section-title-sm">${p.ytTitle || t.ytTitle}</h2>
                     <p class="text-grayish mt-4 max-w-xl">${p.ytText || t.ytText}</p>
-                    <a href="https://www.youtube.com/@ludovicguenet" target="_blank" rel="noopener noreferrer" class="hero-link yt-band-link mt-6">${t.ytLink} ${ARROW_OUT}</a>
+                    <a href="${yt.href}" target="_blank" rel="noopener noreferrer" class="hero-link yt-band-link mt-6">${yt.label} ${ARROW_OUT}</a>
                 </div>
             </div>
         </section>`;

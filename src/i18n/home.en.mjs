@@ -162,6 +162,7 @@ export const replacements = [
     [`>Application métier<`, `>Business software<`],
     [`>API &amp; intégrations<`, `>APIs &amp; integrations<`],
     [`>Refonte &amp; maintenance<`, `>Redesign &amp; maintenance<`],
+    [`>Vérification d'appli IA<`, `>AI-built app review<`],
     [`>Développeur web en Normandie<`, `>Web developer in Normandy<`],
 
     // ---------------------------------------------------------------- projets

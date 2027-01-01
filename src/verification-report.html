@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+    Sample report shown on /verification-application-ia/ and /en/ai-app-review/ (1600x875). Fictional:
+    keep the "Exemple illustratif" label. Re-render from the project root (add ?lang=en and change the
+    output to report-en.webp for English):
+    google-chrome --headless=new --hide-scrollbars --window-size=1600,875 --virtual-time-budget=5000 \
+        --screenshot=/tmp/report.png "file://$PWD/src/verification-report.html"
+    cwebp -q 88 /tmp/report.png -o images/verification/compte-rendu.webp
+-->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { width: 1600px; height: 875px; overflow: hidden; background: #fff; color: #171815; font-family: 'Space Grotesk', sans-serif; font-weight: 500; padding: 44px 60px; }
+        header { display: flex; justify-content: space-between; align-items: flex-start; }
+        h1 { font-size: 62px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
+        header p { font-size: 32px; color: #696a62; margin-top: 10px; }
+        .label { font-family: 'DM Mono', monospace; font-size: 27px; background: #efefe9; border-radius: 999px; padding: 12px 24px; white-space: nowrap; }
+        ul { list-style: none; margin-top: 30px; }
+        li { display: grid; grid-template-columns: 1fr 340px; align-items: center; gap: 28px; padding: 25px 0; border-top: 2px solid #e2e2da; }
+        b { display: block; font-size: 41px; font-weight: 600; line-height: 1.2; }
+        li span { display: block; font-size: 31px; color: #696a62; margin-top: 6px; }
+        i { font-style: normal; font-size: 31px; text-align: center; border-radius: 999px; padding: 13px 0; }
+        .now { background: #ffb8d9; } .later { background: #ffd84d; } .ok { background: #9ef16e; }
+    </style>
+</head>
+<body>
+    <header><div><h1></h1><p></p></div><div class="label"></div></header>
+    <ul></ul>
+    <script>
+        const T = {
+            fr: { title: 'Compte rendu de vérification', sub: 'Appli de réservation pour un salon', label: 'Exemple illustratif', rows: [
+                ['now', 'À corriger d\'abord', 'La liste des clients s\'ouvre sans se connecter', 'N\'importe qui peut lire les noms et les emails.'],
+                ['now', 'À corriger d\'abord', 'Deux clients peuvent prendre le même créneau', 'Un des deux se déplace pour rien.'],
+                ['later', 'Peut attendre', 'Aucun message quand un paiement est refusé', 'Le client ne sait pas s\'il a réservé.'],
+                ['ok', 'Rien à faire', 'Les mots de passe sont bien protégés', 'Ils ne sont jamais enregistrés en clair.'],
+            ] },
+            en: { title: 'Review report', sub: 'Booking app for a hair salon', label: 'Illustrative example', rows: [
+                ['now', 'Fix first', 'The customer list opens without logging in', 'Anyone can read names and emails.'],
+                ['now', 'Fix first', 'Two customers can book the same slot', 'One of them comes for nothing.'],
+                ['later', 'Can wait', 'No message when a payment is declined', 'The customer can\'t tell if the booking went through.'],
+                ['ok', 'Nothing to do', 'Passwords are properly protected', 'They are never stored in plain text.'],
+            ] },
+        };
+        const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr';
+        const t = T[lang];
+        document.documentElement.lang = lang;
+        document.querySelector('h1').textContent = t.title;
+        document.querySelector('header p').textContent = t.sub;
+        document.querySelector('.label').textContent = t.label;
+        document.querySelector('ul').innerHTML = t.rows.map(([c, s, a, b]) => `<li><div><b>${a}</b><span>${b}</span></div><i class="${c}">${s}</i></li>`).join('');
+    </script>
+</body>
+</html>
